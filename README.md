@@ -198,7 +198,7 @@ Variabili d'ambiente lette dall'entrypoint (`docker/commons/entrypoint.sh`), che
 | `GOVPAY_API_BACKEND` | no | - | Se valorizzata, nginx fa da reverse proxy per `/govpay-console-api/` verso questo backend (es. `https://govpay.example.org`), evitando problemi di CORS. Se vuota la console chiama `GOVAPI.GOVPAY` direttamente |
 | `GOVPAY_API_BACKEND_PATH` | no | `/govpay/console-api` | Path upstream sul backend a cui mappare `/govpay-console-api/*`, come dichiarato in `openapi.yaml` di govpay-console-api. Usare `/` se il backend serve gli endpoint alla radice: il prefisso viene rimosso prima dell'inoltro |
 | `GOVPAY_CONSOLE_CSP` | no | policy restrittiva (vedi [Header di sicurezza](#header-di-sicurezza)) | Content Security Policy inviata da nginx. Va estesa se la console chiama le API o carica font e immagini da un'altra origine. Non può contenere `"`, `\`, `$` né andare a capo |
-| `GOVPAY_CONSOLE_CSP_REPORT_ONLY` | no | `true` | `true` invia la policy come `Content-Security-Policy-Report-Only` (il browser segnala le violazioni in console senza bloccare); `false` la applica come `Content-Security-Policy` |
+| `GOVPAY_CONSOLE_CSP_REPORT_ONLY` | no | `false` | `false` applica la policy come `Content-Security-Policy`; `true` la invia come `Content-Security-Policy-Report-Only` (il browser segnala le violazioni in console senza bloccare), utile per provare una policy personalizzata |
 | `GOVPAY_CONSOLE_HOME` | no | `/usr/share/nginx/html` | Directory dei file statici; si cambia alla costruzione dell'immagine (`build_image.sh -e`), non a runtime |
 | `GOVPAY_CONSOLE_LOGDIR` | no | `/var/log/govpay-console` | Directory dei log di nginx (`access.log`, `error.log`); si cambia alla costruzione dell'immagine (`build_image.sh -f`) |
 | `GOVPAY_CONSOLE_FULLVERSION` | no | versione dell'immagine | Solo informativa, impostata alla costruzione |
@@ -238,7 +238,7 @@ nginx aggiunge a tutte le risposte, comprese quelle di errore e quelle del proxy
 - `X-Frame-Options: DENY` e `frame-ancestors 'none'`: la console non può essere caricata in un frame (protezione dal clickjacking);
 - `X-Content-Type-Options: nosniff`;
 - `Referrer-Policy: strict-origin-when-cross-origin`;
-- la Content Security Policy, per ora in modalità `Report-Only` (vedi `GOVPAY_CONSOLE_CSP_REPORT_ONLY`).
+- la Content Security Policy, applicata (vedi `GOVPAY_CONSOLE_CSP_REPORT_ONLY` per la modalità `Report-Only`).
 
 L'header `Server` non riporta la versione di nginx (`server_tokens off`).
 
@@ -257,6 +257,77 @@ Per controllare gli header:
 ```bash
 curl -sI http://localhost:8080/
 ```
+
+### Header di sicurezza su un web server
+
+Se la console non è servita dall'immagine Docker ma dai file statici della build (`dist/govpay-console/browser`) su un web server, gli header vanno configurati sul web server con gli stessi valori dell'immagine. Negli esempi la console è alla radice e le API passano dal proxy `/govpay-console-api/`, come presuppone `connect-src 'self'`: se `GOVAPI.GOVPAY` punta a un'altra origine, va aggiunta a `connect-src`.
+
+nginx (la policy è su una riga sola):
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name console.ente.it;
+    root /var/www/govpay-console;
+    index index.html;
+
+    server_tokens off;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Rotte dell'app su index.html
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # API: lo slash finale di proxy_pass toglie il prefisso /govpay-console-api
+    location /govpay-console-api/ {
+        proxy_pass http://govpay-console-api:8080/;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
+```
+
+`always` aggiunge gli header anche alle risposte di errore e a quelle del proxy. nginx eredita gli `add_header` del `server` solo nelle `location` che non ne definiscono di propri: una `location` che aggiunge un header (per esempio `Cache-Control` sugli asset) deve ripetere anche quelli di sicurezza.
+
+Apache httpd, con `mod_headers`, `mod_rewrite`, `mod_proxy` e `mod_proxy_http`:
+
+```apache
+# Configurazione globale: ServerTokens non e' ammesso dentro un VirtualHost
+ServerTokens Prod
+ServerSignature Off
+
+<VirtualHost *:443>
+    ServerName console.ente.it
+    DocumentRoot /var/www/govpay-console
+
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    Header always set X-Frame-Options "DENY"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # API: il prefisso /govpay-console-api viene tolto
+    ProxyPass        /govpay-console-api/ http://govpay-console-api:8080/
+    ProxyPassReverse /govpay-console-api/ http://govpay-console-api:8080/
+
+    <Directory /var/www/govpay-console>
+        Require all granted
+        RewriteEngine On
+        # File e cartelle esistenti si servono cosi' come sono
+        RewriteCond %{REQUEST_FILENAME} -f [OR]
+        RewriteCond %{REQUEST_FILENAME} -d
+        RewriteRule ^ - [L]
+        # Le rotte dell'app su index.html
+        RewriteRule ^ /index.html [L]
+    </Directory>
+</VirtualHost>
+```
+
+Per provare una policy diversa senza bloccare la console si usa, al posto di `Content-Security-Policy`, l'header `Content-Security-Policy-Report-Only` con lo stesso valore: il browser segnala le violazioni nella console degli strumenti di sviluppo. La policy non contiene hash, perché la build non ha script inline (`inlineCritical` è disattivato in `angular.json`): resta la stessa a ogni versione.
 
 ### Costruzione dell'immagine in locale
 
