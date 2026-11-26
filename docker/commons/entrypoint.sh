@@ -33,10 +33,10 @@
 #                         se la console chiama le API o carica font/immagini
 #                         da un'altra origine.
 #   GOVPAY_CONSOLE_CSP_REPORT_ONLY
-#                         "true" (default) invia la policy come
+#                         "true" invia la policy come
 #                         Content-Security-Policy-Report-Only: il browser
 #                         segnala le violazioni in console senza bloccare.
-#                         "false" la applica (Content-Security-Policy).
+#                         "false" (default) la applica (Content-Security-Policy).
 ##############################################################################
 
 set -e
@@ -177,7 +177,7 @@ if printf '%s' "${CSP_POLICY}" | grep -q '["\\$]' || [ "$(printf '%s' "${CSP_POL
     exit 1
 fi
 
-case "${GOVPAY_CONSOLE_CSP_REPORT_ONLY:-true}" in
+case "${GOVPAY_CONSOLE_CSP_REPORT_ONLY:-false}" in
     true)  CSP_HEADER="Content-Security-Policy-Report-Only" ;;
     false) CSP_HEADER="Content-Security-Policy" ;;
     *)
