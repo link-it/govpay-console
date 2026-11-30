@@ -50,8 +50,8 @@ const TITLE_SIZE_PRESETS: Record<string, string> = {
   imports: [TranslatePipe, LoadingComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="flex items-start justify-between gap-4 mb-4">
-      <div class="min-w-0 flex-1">
+    <header class="flex flex-wrap items-start justify-between gap-4 mb-4">
+      <div class="min-w-0 flex-[1_1_16rem]">
         <div class="flex items-baseline gap-2 min-w-0">
           <h1 class="font-semibold break-words" [class]="titleSizeClass()">{{ titleKey() | translate }}</h1>
           @if (loading()) {
@@ -71,7 +71,7 @@ const TITLE_SIZE_PRESETS: Record<string, string> = {
           <p class="text-sm text-[var(--muted-foreground)] mt-1">{{ key | translate }}</p>
         }
       </div>
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
         <ng-content />
       </div>
     </header>

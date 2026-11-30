@@ -150,7 +150,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
         <button type="button" class="pill__filters" [class.pill__filters--on]="showFilters()"
           (click)="toggleFilters()">
           <ng-icon name="bootstrapSliders2" size="0.9rem" />
-          {{ labels().filters }}
+          <span class="pill__filters-label">{{ labels().filters }}</span>
           @if (chips().length) {
             <span class="pill__count">{{ chips().length }}</span>
           }
@@ -270,6 +270,13 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       white-space: nowrap;
       cursor: pointer;
       color: var(--sb-text-subtle);
+    }
+    /* .pill__input toglie l'outline: senza questo il focus da tastiera non si vede
+       (WCAG 2.4.7). Interno perché l'area scorre e taglierebbe quello esterno. */
+    button.pill__input--btn:focus-visible {
+      outline: 2px solid var(--sb-primary);
+      outline-offset: -2px;
+      border-radius: 6px;
     }
 
     /* Gruppo sort: direzione (icona) + campo (dropdown) come pulsante segmentato,
@@ -391,6 +398,32 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       font-weight: 700;
     }
     .pill__filters--on .pill__count { background: rgba(255, 255, 255, .25); }
+
+    /* Riflusso a 320px (WCAG 1.4.10): su schermi stretti la barra si compatta,
+       l'etichetta "Filtri" resta solo per gli screen reader e il campo di
+       ordinamento si accorcia con i puntini. */
+    @media (max-width: 480px) {
+      .pill { gap: 6px; padding-left: 12px; }
+      .pill__filters { padding: 0 10px; }
+      .pill__sortwrap { min-width: 0; }
+      .pill__filters-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .pill__sort {
+        min-width: 0;
+        max-width: 7rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+        line-height: calc(var(--sb-pill-h) - 12px);
+      }
+    }
 
     .pill__pop {
       position: absolute;

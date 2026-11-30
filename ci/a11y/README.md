@@ -41,7 +41,8 @@ e `A11Y_GOVPAYCONSOLE_PASS`.
 
 ## Note
 
-- **Flows**: la config include i flows di dettaglio/modifica (via `lnk-item-list`/`lnk-item-row`);
+- **Flows**: la config include i flows di dettaglio/modifica (via `lnk-item-list`/`lnk-item-row` o
+  `lnk-data-table`, secondo la vista configurata per l'elenco);
   su ambienti senza dati vengono saltati automaticamente (`skipIfMissing`).
 - **Lighthouse** (`--lighthouse`) è opzionale (richiede più tempo); aggiunge il punteggio a11y 0–100.
 - **`--no-incomplete`**: nasconde la colonna/sezione "Da verificare" (incomplete axe) dal

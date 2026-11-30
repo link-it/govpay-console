@@ -208,6 +208,13 @@ export function provideTabsDefaults(defaults: TabsDefaults): Provider {
       color: var(--lnk-tabs-text-hover, var(--primary));
       outline: none;
     }
+    /* Il solo cambio di colore non basta come indicatore di focus (WCAG 2.4.7).
+       Contorno interno: la tablist scorre in orizzontale e taglierebbe quello esterno. */
+    .lnk-tab--underline:focus-visible {
+      outline: 2px solid var(--lnk-tabs-focus-ring, var(--ring, var(--primary)));
+      outline-offset: -2px;
+      border-radius: 0.25rem 0.25rem 0 0;
+    }
     .lnk-tab--underline.is-active {
       color: var(--lnk-tabs-text-active, var(--primary));
       border-bottom-color: var(--lnk-tabs-indicator-color, var(--primary));
