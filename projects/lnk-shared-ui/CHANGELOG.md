@@ -13,6 +13,33 @@ versioning [Semantic Versioning](https://semver.org/lang/it/).
 
 ---
 
+## [0.39.0] — 2026-11-30
+
+### Corretto
+
+Accessibilità (link-it/govpay-console#54, analisi gov-a11y).
+
+- **Focus da tastiera visibile** (WCAG 2.4.7): contorno `--ring` sui pulsanti
+  delle righe di `lnk-item-row`, sulle celle link di `lnk-data-table`, sulle
+  schede della variante `underline` di `lnk-tabs` e sul pulsante segnaposto di
+  `lnk-search-pill`. Prima cambiava solo il colore del testo, o niente.
+- **Riflusso a 320px** (WCAG 1.4.10): le azioni di `lnk-page-header` vanno a
+  capo sotto il titolo invece di allargare la pagina; sotto i 480px
+  `lnk-search-pill` si compatta (etichetta "Filtri" solo per gli screen reader,
+  campo di ordinamento accorciato).
+- **Focus non coperto** (WCAG 2.4.11): finché `lnk-form-action-bar` è presente,
+  `scroll-padding-bottom` del documento vale la sua altezza, così il campo che
+  riceve il focus non finisce sotto la barra.
+- **Nome dei chip di `lnk-search-pill`** (WCAG 2.5.3): il pulsante del chip non
+  ha più `aria-label="Modifica filtro …"`, diverso dal testo visibile; il nome
+  è il testo del chip seguito da ", modifica filtro" per gli screen reader.
+- **Nome di `lnk-select`** (WCAG 2.5.3): `ariaLabel` non sostituisce più il
+  valore mostrato nel nome del pulsante; il nome è "<ariaLabel>: <valore>", con
+  l'etichetta visibile solo agli screen reader.
+- **Righe di `lnk-data-table` non interattive** (WCAG 2.1.1): con
+  `[clickable]="false"` o con colonne `link` la `<tr>` non ha più il gestore
+  di clic, che la faceva risultare un comando utilizzabile col solo mouse.
+
 ## [0.38.0] — 2026-11-12
 
 ### Aggiunto

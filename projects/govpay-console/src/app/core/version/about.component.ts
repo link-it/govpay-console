@@ -20,8 +20,8 @@ import { VERSION, getFullVersion } from '@environments';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="p-6 max-w-2xl">
-      <h2 class="text-xl font-semibold mb-4">{{ 'About.Title' | translate }}</h2>
-      <dl class="grid grid-cols-[max-content_1fr] gap-x-4 gap-y-2 text-sm">
+      <h1 class="text-xl font-semibold mb-4">{{ 'About.Title' | translate }}</h1>
+      <dl class="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm [overflow-wrap:anywhere]">
         <dt class="font-medium text-[var(--muted-foreground)]">{{ 'About.Version' | translate }}</dt>
         <dd>{{ fullVersion }}</dd>
         <dt class="font-medium text-[var(--muted-foreground)]">{{ 'About.Build' | translate }}</dt>

@@ -1,9 +1,7 @@
-<aside
+<div
   id="main-navigation"
   class="fixed inset-y-0 left-0 z-40 flex flex-col bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] border-r border-[var(--sidebar-border)] transition-all duration-150"
   [style.width]="collapsed() ? 'var(--sidebar-width-collapsed)' : 'var(--sidebar-width)'"
-  role="navigation"
-  [attr.aria-label]="'Layout.MainNavigation' | translate"
 >
   <!-- Header sidebar: logo + toggle -->
   <div
@@ -45,7 +43,7 @@
   </div>
 
   <!-- Voci di navigazione -->
-  <nav class="flex-1 overflow-y-auto scrollbar-thin py-3">
+  <nav class="flex-1 overflow-y-auto scrollbar-thin py-3" [attr.aria-label]="'Layout.MainNavigation' | translate">
     <ul
       class="flex flex-col gap-1"
       [class.px-3]="!collapsed()"
@@ -124,4 +122,4 @@
       </div>
     }
   </div>
-</aside>
+</div>

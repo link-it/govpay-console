@@ -394,7 +394,8 @@ a {
   --status-warning-text: #b45309;
   --status-danger-bg: #fee2e2;
   --status-danger-text: #b91c1c;
-  --status-muted-bg: color-mix(in srgb, var(--muted-foreground) 18%, transparent);
+  /* 12%: con il 18% il testo restava sotto 4.5:1 (WCAG 1.4.3) sul fondo della pagina. */
+  --status-muted-bg: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
   --status-muted-text: var(--muted-foreground);
 }
 
