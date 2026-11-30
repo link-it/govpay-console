@@ -60,7 +60,7 @@ export interface RefOption {
           type="text"
           [attr.list]="listId"
           [placeholder]="placeholderKey() | translate"
-          class="flex-1 px-3 py-2 rounded border border-[var(--border)] bg-[var(--card-bg)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
+          class="flex-1 min-w-0 px-3 py-2 rounded border border-[var(--border)] bg-[var(--card-bg)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
           (keydown.enter)="$event.preventDefault(); add(inp.value); inp.value = ''"
         />
         <datalist [id]="listId">

@@ -32,6 +32,10 @@ import { DOCUMENT, ChangeDetectionStrategy, Component, ElementRef, HostListener,
  * è configurabile via la CSS var **`--lnk-action-bar-inset`** (default `1.5rem`,
  * pari a un contenitore con padding orizzontale `1.5rem`).
  *
+ * Finché la barra è presente, `scroll-padding-bottom` del documento vale la sua
+ * altezza: il campo che riceve il focus da tastiera non finisce sotto la barra
+ * (WCAG 2.4.11).
+ *
  * ```html
  * <form ...>
  *   … campi …
@@ -92,11 +96,16 @@ export class FormActionBarComponent implements OnDestroy {
   constructor() {
     afterNextRender(() => {
       this.recompute();
+      this.syncScrollPadding();
       if (typeof ResizeObserver !== 'undefined') {
         // Ricalcola quando cambia l'altezza del documento (switch di tab,
-        // espansione di un editor, ecc.), non solo allo scroll.
-        this.ro = new ResizeObserver(() => this.recompute());
+        // espansione di un editor, ecc.) o della barra, non solo allo scroll.
+        this.ro = new ResizeObserver(() => {
+          this.recompute();
+          this.syncScrollPadding();
+        });
         this.ro.observe(this.doc.body);
+        this.ro.observe(this.el.nativeElement);
       }
     });
   }
@@ -122,7 +131,14 @@ export class FormActionBarComponent implements OnDestroy {
     if (next !== this.stuck()) this.stuck.set(next);
   }
 
+  /** Riserva in fondo allo scroll l'altezza della barra (più un margine). */
+  private syncScrollPadding(): void {
+    const h = this.el.nativeElement.offsetHeight;
+    this.doc.documentElement.style.scrollPaddingBottom = `${h + 16}px`;
+  }
+
   ngOnDestroy(): void {
     this.ro?.disconnect();
+    this.doc.documentElement.style.removeProperty('scroll-padding-bottom');
   }
 }
