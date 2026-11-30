@@ -12,7 +12,7 @@
       [attr.aria-label]="'Layout.CloseMenu' | translate"
     ></button>
 
-    <aside
+    <div
       class="relative flex flex-col w-72 max-w-[85vw] bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] shadow-xl"
     >
       <div class="flex h-[var(--header-height)] items-center gap-2 px-4 border-b border-[var(--sidebar-border)]">
@@ -44,6 +44,6 @@
       <div class="border-t border-[var(--sidebar-footer-border)] bg-[var(--sidebar-footer-bg)] p-3">
         <lnk-profile-menu [collapsed]="false" />
       </div>
-    </aside>
+    </div>
   </div>
 }

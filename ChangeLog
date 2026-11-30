@@ -1,3 +1,29 @@
+2026-11-30  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] fix: accessibilità (issue #54, analisi gov-a11y).
+    - Focus da tastiera visibile (WCAG 2.4.7) su righe degli elenchi, celle
+      link delle tabelle, schede e pulsante "Cerca …" della barra filtri.
+    - Riflusso a 320px (WCAG 1.4.10): le azioni dell'intestazione, il filtro
+      date della dashboard e il campo "Aggiungi" delle selezioni multiple
+      vanno a capo; la barra filtri si compatta; versione e commit
+      nell'about si spezzano.
+    - Il campo con il focus non finisce più sotto la barra delle azioni dei
+      form (WCAG 2.4.11).
+    - Barra laterale: il landmark di navigazione è il `<nav>` interno; il
+      contenitore non è più un `<aside>` con `role="navigation"`.
+    - Menu utente, chip dei filtri e menu a tendina (`lnk-select`): il nome
+      accessibile contiene il testo visibile (WCAG 2.5.3).
+    - Card SLA della dashboard senza scorrimento orizzontale a 320px; badge
+      di stato "neutro" (es. Annullata) con contrasto almeno 4.5:1.
+    - Righe delle tabelle non interattive (es. trasferimenti nel dettaglio
+      ricevuta) senza gestore di clic: risultavano comandi col solo mouse.
+    - Titolo di primo livello (`h1`) su dashboard e about.
+    - Libreria `@linkit/shared-ui` 0.39.0.
+    - `ci/a11y/targets.json`: i flussi di dettaglio aprono la prima riga sia
+      negli elenchi a righe sia in quelli a tabella; prima quelli a tabella
+      (ricevute, rendicontazioni, giornale eventi, tipi pendenza, entrate,
+      operatori, ruoli) venivano saltati.
+
 2026-11-12  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Build] Versione 4.4.0: aggiornamento ad Angular 22.

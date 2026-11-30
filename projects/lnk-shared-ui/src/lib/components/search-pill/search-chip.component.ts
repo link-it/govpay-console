@@ -35,11 +35,12 @@ import { NgIcon } from '@ng-icons/core';
       <button
         type="button"
         class="chip__main"
-        [attr.aria-label]="'Modifica filtro ' + label()"
         (click)="edit.emit()"
       >
+        <!-- Nome accessibile = testo visibile + azione, non un aria-label diverso (WCAG 2.5.3). -->
         <span class="chip__label">{{ label() }}:</span>
         <span class="chip__value">{{ value() }}</span>
+        <span class="chip__sr">, modifica filtro</span>
       </button>
       <button
         type="button"
@@ -87,6 +88,14 @@ import { NgIcon } from '@ng-icons/core';
     .chip__main:hover .chip__value { text-decoration: underline; }
     .chip__label { opacity: .8; }
     .chip__value { font-weight: 600; }
+    .chip__sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
     .chip__remove {
       display: inline-flex;
       align-items: center;

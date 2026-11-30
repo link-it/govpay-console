@@ -56,49 +56,59 @@
           </tr>
         } @else {
           @for (row of rows(); track $index) {
-            <tr
-              class="border-t border-[var(--card-border)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:[outline-offset:-2px] focus-visible:outline-[var(--ring)]"
-              [class.cursor-pointer]="clickable() && !hasLinkCol()"
-              [class.lnk-row-hover]="clickable()"
-              [attr.role]="rowInteractive() ? 'button' : null"
-              [attr.tabindex]="rowInteractive() ? 0 : null"
-              (click)="onRowClick(row)"
-              (keydown.enter)="onRowActivate(row, $event)"
-              (keydown.space)="onRowActivate(row, $event)"
-            >
-              @for (col of columns(); track col.key) {
-                <td
-                  class="px-4 py-3 align-middle"
-                  [class]="alignClass(col.align) + ' ' + (col.cellClass || '')"
-                >
-                  @if (clickable() && col.link) {
-                    <button
-                      type="button"
-                      class="text-left cursor-pointer transition-colors hover:text-[var(--primary)] focus-visible:text-[var(--primary)] focus-visible:outline-none"
-                      (click)="onLinkClick(row, $event)"
-                    >
-                      @if (col.cell; as elem) {
-                        <lnk-item-type [data]="row" [elem]="elem" [config]="displayConfig()" />
-                      } @else if (col.cellType === 'badge') {
-                        <lnk-status-badge [tone]="cellTone(row, col)" [labelKey]="cellValue(row, col)" />
-                      } @else {
-                        {{ cellValue(row, col) }}
-                      }
-                    </button>
-                  } @else {
-                    @if (col.cell; as elem) {
-                      <lnk-item-type [data]="row" [elem]="elem" [config]="displayConfig()" />
-                    } @else if (col.cellType === 'badge') {
-                      <lnk-status-badge [tone]="cellTone(row, col)" [labelKey]="cellValue(row, col)" />
-                    } @else {
-                      {{ cellValue(row, col) }}
-                    }
-                  }
-                </td>
-              }
-            </tr>
+            <!-- La <tr> ha i listener solo se è interattiva: una riga con il gestore di clic ma senza
+                 focus da tastiera risulta "utilizzabile col solo mouse" (WCAG 2.1.1). -->
+            @if (rowInteractive()) {
+              <tr
+                class="border-t border-[var(--card-border)] transition-colors cursor-pointer lnk-row-hover focus-visible:outline focus-visible:outline-2 focus-visible:[outline-offset:-2px] focus-visible:outline-[var(--ring)]"
+                role="button"
+                tabindex="0"
+                (click)="onRowClick(row)"
+                (keydown.enter)="onRowActivate(row, $event)"
+                (keydown.space)="onRowActivate(row, $event)"
+              >
+                <ng-container [ngTemplateOutlet]="cells" [ngTemplateOutletContext]="{ $implicit: row }" />
+              </tr>
+            } @else {
+              <tr class="border-t border-[var(--card-border)] transition-colors" [class.lnk-row-hover]="clickable()">
+                <ng-container [ngTemplateOutlet]="cells" [ngTemplateOutletContext]="{ $implicit: row }" />
+              </tr>
+            }
           }
         }
       </tbody>
     </table>
 </div>
+
+<ng-template #cells let-row>
+  @for (col of columns(); track col.key) {
+    <td
+      class="px-4 py-3 align-middle"
+      [class]="alignClass(col.align) + ' ' + (col.cellClass || '')"
+    >
+      @if (clickable() && col.link) {
+        <button
+          type="button"
+          class="text-left cursor-pointer transition-colors hover:text-[var(--primary)] focus-visible:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] rounded-sm"
+          (click)="onLinkClick(row, $event)"
+        >
+          @if (col.cell; as elem) {
+            <lnk-item-type [data]="row" [elem]="elem" [config]="displayConfig()" />
+          } @else if (col.cellType === 'badge') {
+            <lnk-status-badge [tone]="cellTone(row, col)" [labelKey]="cellValue(row, col)" />
+          } @else {
+            {{ cellValue(row, col) }}
+          }
+        </button>
+      } @else {
+        @if (col.cell; as elem) {
+          <lnk-item-type [data]="row" [elem]="elem" [config]="displayConfig()" />
+        } @else if (col.cellType === 'badge') {
+          <lnk-status-badge [tone]="cellTone(row, col)" [labelKey]="cellValue(row, col)" />
+        } @else {
+          {{ cellValue(row, col) }}
+        }
+      }
+    </td>
+  }
+</ng-template>

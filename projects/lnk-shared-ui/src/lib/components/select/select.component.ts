@@ -83,11 +83,12 @@ interface OptionGroup {
       [disabled]="disabled()"
       [attr.aria-haspopup]="'listbox'"
       [attr.aria-expanded]="isOpen()"
-      [attr.aria-label]="ariaLabel() || null"
       (click)="toggle()"
       (keydown)="onTriggerKeydown($event)"
     >
-      <span class="truncate" [class.lnk-select-ph]="!hasSelection()">{{ triggerText() }}</span>
+      <!-- Niente aria-label: sostituirebbe il valore mostrato nel nome (WCAG 2.5.3). Il nome
+           è "<ariaLabel>: <valore>", con l'etichetta letta solo dagli screen reader. -->
+      <span class="truncate" [class.lnk-select-ph]="!hasSelection()">@if (ariaLabel()) {<span class="sr-only">{{ ariaLabel() }}: </span>}{{ triggerText() }}</span>
       <ng-icon name="bootstrapChevronDown" size="1rem" class="opacity-60 shrink-0" />
     </button>
 
@@ -296,6 +297,7 @@ export class SelectComponent implements ControlValueAccessor {
   /** Opzioni: oggetti `LnkSelectOption` oppure semplici stringhe (value=label). */
   readonly options = input<(LnkSelectOption | string)[]>([]);
   readonly placeholder = input('');
+  /** Nome del campo per gli screen reader, letto prima del valore mostrato. */
   readonly ariaLabel = input('');
   /** Mostra l'opzione "vuota" (clear) in cima. Solo single. */
   readonly allowEmpty = input(true, { transform: booleanAttribute });
