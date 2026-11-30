@@ -85,7 +85,6 @@
       type="button"
       (click)="toggle($event)"
       [attr.aria-expanded]="isOpen()"
-      [attr.aria-label]="'Profile.MenuLabel' | translate: { name: user()?.displayName || user()?.username || '' }"
       aria-haspopup="true"
       class="lnk-focus-ring flex items-center gap-3 rounded-md transition-colors w-full hover:bg-[var(--sidebar-item-hover)]"
       [class.justify-center]="collapsed()"
@@ -120,6 +119,7 @@
           class="opacity-60 flex-shrink-0"
         />
       }
+      <span class="sr-only">{{ 'Profile.Menu' | translate }}</span>
     </button>
 
     @if (isOpen()) {

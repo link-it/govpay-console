@@ -15,6 +15,7 @@
  */
 
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { NgIcon } from '@ng-icons/core';
 import { StatusBadgeComponent, type StatusTone } from '../status-badge/status-badge.component';
@@ -96,7 +97,7 @@ export interface SortEvent {
 @Component({
   selector: 'lnk-data-table',
   standalone: true,
-  imports: [NgIcon, TranslatePipe, StatusBadgeComponent, ItemTypeComponent],
+  imports: [NgIcon, NgTemplateOutlet, TranslatePipe, StatusBadgeComponent, ItemTypeComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './data-table.component.html',
 })
