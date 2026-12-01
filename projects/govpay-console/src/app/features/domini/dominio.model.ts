@@ -54,7 +54,7 @@ export interface Dominio extends AnagraficaBase {
   tassonomiaPagoPA?: string;
   intermediato?: boolean;
   scaricaFr?: boolean;
-  /** L'ente consente il pagamento degli avvisi dal proprio sito. */
+  /** GovPay 3.11: l'avviso riporta "oppure sul sito di <ente>". */
   pagamentoSito?: boolean;
   abilitato?: boolean;
   idStazione?: string;
@@ -68,7 +68,7 @@ export interface DominioCreate extends AnagraficaBase {
   ragioneSociale: string;
   abilitato: boolean;
   scaricaFr: boolean;
-  /** Facoltativo: se assente vale false. */
+  /** GovPay 3.11, default `false`: va sempre inviato, il replace lo azzera se assente. */
   pagamentoSito?: boolean;
   gln?: string;
   cbill?: string;

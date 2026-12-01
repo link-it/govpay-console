@@ -1,3 +1,18 @@
+2026-12-01  Giuliano Pintori <pintori@link.it>
+
+  * [Release] Nuovo ramo 4.5.x, base del ramo 3.11.x (versione 4.5.0), come
+    4.4.x lo è per 3.10.x. Il campo "Pagamento dal sito dell'ente" (issue #42,
+    GovPay 3.11) è solo qui e in 3.11.x; è stato tolto da 4.4.x.
+
+  * [Frontend] feat(domini): campo "Pagamento dal sito dell'ente"
+    (`pagamentoSito`, issue #42) nella versione completa del ramo 4.4.x
+    (33edc03), al posto di quella del 10/11. Il valore è sempre inviato: la
+    sostituzione del dominio lo azzererebbe se assente. Test del body di
+    creazione e sostituzione.
+    - fix: nel form, GLN e Stazione sono obbligatori per i domini intermediati
+      e disabilitati (non inviati) per gli altri, come richiede il backend:
+      prima il salvataggio falliva con 422.
+
 2026-11-30  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] fix: accessibilità (issue #54, analisi gov-a11y).
