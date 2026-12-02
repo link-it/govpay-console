@@ -65,7 +65,8 @@ import { NgIcon } from '@ng-icons/core';
       padding: 0 4px 0 10px;
       background: var(--sb-primary-soft);
       /* Testo scurito (~72% primary) per garantire contrasto >= 4.5:1 sul
-         soft-bg (12% primary): il primary pieno resta borderline su testo 12px (a11y). */
+         soft-bg (12% primary): il primary pieno resta borderline su testo 12px (a11y).
+         In tema scuro il testo va schiarito: vedi :host-context(.dark) sotto. */
       color: color-mix(in srgb, var(--sb-primary) 72%, #000);
       border-radius: 999px;
       font-size: var(--sb-chip-fs);
@@ -86,7 +87,8 @@ import { NgIcon } from '@ng-icons/core';
       white-space: nowrap;
     }
     .chip__main:hover .chip__value { text-decoration: underline; }
-    .chip__label { opacity: .8; }
+    /* Niente opacity sull'etichetta: abbassava il contrasto sotto 4.5:1 e
+       impediva agli strumenti di stimarlo. La distingue il peso (500 vs 600). */
     .chip__value { font-weight: 600; }
     .chip__sr {
       position: absolute;
@@ -112,6 +114,11 @@ import { NgIcon } from '@ng-icons/core';
       transition: background .12s;
     }
     .chip__remove:hover { background: rgba(0, 0, 0, .06); }
+
+    /* Tema scuro: il primary scurito sul fondo scuro scende sotto 2:1.
+       Il primary schiarito al 40% resta >= 4.5:1 sul soft-bg scuro. */
+    :host-context(.dark) .chip { color: color-mix(in srgb, var(--sb-primary) 40%, #fff); }
+    :host-context(.dark) .chip__remove:hover { background: rgba(255, 255, 255, .1); }
   `],
 })
 export class SearchChipComponent {

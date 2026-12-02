@@ -23,8 +23,7 @@ node /tmp/gov-a11y/a11y-scan.mjs \
   --base http://localhost:4200 \
   --config "$PWD/ci/a11y/targets.json" \
   --out   "$PWD/a11y-report" \
-  --tags wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa \
-  --fail-on serious --fail-on-nameless --screen-reader
+  --no-screen-reader --no-lighthouse   # come la pipeline; ometti per l'analisi completa
 ```
 
 Report in `a11y-report/` (`report.html`, `summary.json`, `a11y.sarif`, `sonar-issues.json`,
@@ -41,10 +40,18 @@ e `A11Y_GOVPAYCONSOLE_PASS`.
 
 ## Note
 
+- **`targets.json` è una copia** di `targets/govpay/targets.govpay-console.json` di gov-a11y, quello
+  usato dalla pipeline: i due file vanno tenuti identici (`cmp` deve tacere). Il blocco `defaults`
+  fissa le opzioni della pipeline (tag WCAG 2.2 AA + `best-practice`, IBM Equal Access, percorso da
+  tastiera, riflusso, gate `failOn: minor`, …).
+- **Non passare `--tags` né `--fail-on`**: il CLI vince sui `defaults`. Con un elenco di tag esplicito
+  restano fuori regole come `region`, `heading-order` ed `empty-table-header`, che la pipeline invece
+  segnala. Per alleggerire l'analisi usa solo i flag `--no-…` (es. `--no-screen-reader --no-lighthouse`).
 - **Flows**: la config include i flows di dettaglio/modifica (via `lnk-item-list`/`lnk-item-row` o
   `lnk-data-table`, secondo la vista configurata per l'elenco);
   su ambienti senza dati vengono saltati automaticamente (`skipIfMissing`).
-- **Lighthouse** (`--lighthouse`) è opzionale (richiede più tempo); aggiunge il punteggio a11y 0–100.
+- **Lighthouse** e **screen reader** sono accesi nei `defaults` (gate `minScore` 0.98): sono la parte più
+  lenta, `--no-lighthouse` e `--no-screen-reader` li saltano.
 - **`--no-incomplete`**: nasconde la colonna/sezione "Da verificare" (incomplete axe) dal
   `report.html` (i dati restano in `summary.json`/`axe-results.json`). In CI: `no-incomplete: 'true'`.
 - Aggiorna `targets.json` solo se cambiano rotte, selettori o strategia di login.
