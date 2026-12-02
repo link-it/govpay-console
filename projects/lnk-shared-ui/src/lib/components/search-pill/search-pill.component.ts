@@ -389,6 +389,11 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       background: var(--sb-primary);
       color: #fff;
     }
+    /* Contatore: bianco su primary. A pannello aperto il pulsante è primary e
+       il contatore si inverte (fondo bianco, testo primary): il velo bianco al
+       25% di prima scendeva a ~3.6:1. Niente color-mix() su testo e fondo del
+       contatore: il valore calcolato è color(srgb …), che gli strumenti di
+       analisi (axe, IBM Equal Access) non sanno leggere. */
     .pill__count {
       padding: 0 6px;
       border-radius: 999px;
@@ -397,7 +402,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       font-size: 11px;
       font-weight: 700;
     }
-    .pill__filters--on .pill__count { background: rgba(255, 255, 255, .25); }
+    .pill__filters--on .pill__count { background: #fff; color: var(--sb-primary); }
 
     /* Riflusso a 320px (WCAG 1.4.10): su schermi stretti la barra si compatta,
        l'etichetta "Filtri" resta solo per gli screen reader e il campo di
