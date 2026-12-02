@@ -1,3 +1,9 @@
+2026-12-01  Giuliano Pintori <pintori@link.it>
+
+  * [Frontend] Ramo 4.4.x: tolto il campo "Pagamento dal sito dell'ente"
+    (issue #42), che richiede GovPay 3.11 e resta solo sui rami 4.5.x e
+    3.11.x. Resta la correzione su GLN e Stazione nel form del dominio.
+
 2026-11-30  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] fix: accessibilità (issue #54, analisi gov-a11y).
@@ -68,6 +74,10 @@
       `GOVAPI.GOVHUB`.
     - Libreria `@linkit/shared-ui` 0.38.0: `ConfigService.pageSize` e
       `requestTimeout`, chiusura con Esc di `lnk-confirm-dialog`.
+
+  * [Frontend] fix(domini): nel form, GLN e Stazione sono obbligatori per i
+    domini intermediati e disabilitati (non inviati) per gli altri, come
+    richiede il backend: prima il salvataggio falliva con 422.
 
   * [Frontend] feat(eventi): nuova timeline eventi `<lnk-eventi-timeline>`
     riutilizzabile nei dettagli: eventi del giornale filtrati per contesto,
