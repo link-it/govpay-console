@@ -23,12 +23,8 @@ jobs:
           base: http://localhost:4200
           config: ci/a11y/targets.json
           out: a11y-report
-          tags: wcag2a,wcag2aa,wcag21a,wcag21aa,wcag22aa
-          fail-on: serious
-          fail-on-nameless: 'true'
-          screen-reader: 'true'
-          # no-incomplete: 'true'  # opzionale: nascondi "Da verificare" dal report
-          # lighthouse: 'true'   # opzionale: punteggio a11y 0-100 (più lento)
+          # Opzioni e gate dai `defaults` di targets.json (come la pipeline): non passare
+          # tags/fail-on, che li scavalcherebbero.
         env:
           A11Y_GOVPAYCONSOLE_USER: ${{ secrets.A11Y_GOVPAYCONSOLE_USER }}
           A11Y_GOVPAYCONSOLE_PASS: ${{ secrets.A11Y_GOVPAYCONSOLE_PASS }}

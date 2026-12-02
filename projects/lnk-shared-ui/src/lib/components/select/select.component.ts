@@ -233,7 +233,7 @@ interface OptionGroup {
       outline: none;
     }
     .lnk-select-opt.is-active {
-      color: var(--primary);
+      color: var(--primary-text, var(--primary));
       font-weight: 600;
     }
     .lnk-select-opt:disabled {
@@ -284,7 +284,7 @@ interface OptionGroup {
       place-items: center;
       border: 1px solid var(--border);
       border-radius: 0.25rem;
-      color: var(--primary);
+      color: var(--primary-text, var(--primary));
     }
     .lnk-select-check.is-on {
       border-color: var(--primary);

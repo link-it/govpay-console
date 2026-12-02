@@ -97,7 +97,7 @@
         "textSecondary": "#94a3b8",
         "itemHover": "#1e293b",
         "itemActive": "#1e293b",
-        "itemActiveText": "#ff4050",
+        "itemActiveText": "#ff6b78",
         "footerBackground": "#0f172a",
         "footerBorder": "#1e293b"
       },
@@ -111,9 +111,9 @@
         "mutedForeground": "#94a3b8"
       },
       "buttons": {
-        "primaryBackground": "#ff4050",
+        "primaryBackground": "#d32637",
         "primaryText": "#ffffff",
-        "primaryHover": "#e6394a",
+        "primaryHover": "#b91c2c",
         "secondaryBackground": "#1e293b",
         "secondaryText": "#e2e8f0",
         "secondaryBorder": "#334155",
@@ -128,11 +128,12 @@
         },
         "segmented": {
           "trackBackground": "#1e293b",
-          "pillBackground": "#ff4050",
+          "pillBackground": "#d32637",
           "pillText": "#ffffff",
-          "pillShadow": "0 1px 3px rgb(255 64 80 / 0.45)"
+          "pillShadow": "0 1px 3px rgb(211 38 55 / 0.45)"
         }
       },
+      "danger": "#ff6b78",
       "info": "#38bdf8"
     }
   }

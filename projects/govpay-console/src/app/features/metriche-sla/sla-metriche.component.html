@@ -38,8 +38,8 @@
         >
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
-              <p class="truncate text-sm font-semibold" [title]="it.metodo">{{ 'Sla.Metodo.' + it.codice | translate }}</p>
-              <p class="truncate text-xs text-[var(--muted-foreground)]" [title]="it.metodo">{{ it.codice }} · {{ it.metodo }}</p>
+              <p class="break-words text-sm font-semibold">{{ 'Sla.Metodo.' + it.codice | translate }}</p>
+              <p class="break-words text-xs text-[var(--muted-foreground)]">{{ it.codice }} · {{ it.metodo }}</p>
             </div>
             <span
               class="shrink-0 rounded-md px-1.5 py-0.5 text-xs/5"

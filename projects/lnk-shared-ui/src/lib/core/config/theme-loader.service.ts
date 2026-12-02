@@ -16,6 +16,7 @@
 
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import type { BrandingConfig, ThemeConfig, ThemeTabsConfig } from './app-config.model';
+import { readableOn } from './color-contrast';
 
 /**
  * Applica le variabili CSS del tema al `document.documentElement`.
@@ -24,6 +25,9 @@ import type { BrandingConfig, ThemeConfig, ThemeTabsConfig } from './app-config.
  *   - `applyBranding(branding, 'light')` applica i valori base.
  *   - `applyBranding(branding, 'dark')` applica i valori base + sovrascrive con
  *     `theme.dark` (shallow merge sui sotto-oggetti topBar/header/sidebar/...).
+ *
+ * Imposta anche `--primary-text`, il primary leggibile come colore del testo (vedi
+ * `readableOn`).
  *
  * Inoltre aggiunge/rimuove la classe `.dark` su `<html>` per supportare le
  * utilities `dark:*` di Tailwind se servono.
@@ -40,6 +44,18 @@ export class ThemeLoaderService {
     // Il focus ring segue l'accento del tema (altrimenti resta al default CSS).
     root.style.setProperty('--ring', branding.primaryColor);
     if (branding.theme) this.applyTheme(branding.theme, mode);
+    // Primary come colore del testo: il colore del brand, schiarito (tema scuro) o scurito
+    // (tema chiaro) quanto basta per 4.5:1 su sfondo, card e muted. Pulsanti, bordi e
+    // anelli di focus restano sul primary.
+    const content = branding.theme
+      ? (mode === 'dark' && branding.theme.dark ? this.mergeDark(branding.theme, branding.theme.dark) : branding.theme).content
+      : undefined;
+    root.style.setProperty(
+      '--primary-text',
+      content
+        ? readableOn(branding.primaryColor, [content.background, content.cardBackground, content.muted])
+        : branding.primaryColor
+    );
     if (mode === 'dark') {
       root.classList.add('dark');
       root.style.colorScheme = 'dark';
