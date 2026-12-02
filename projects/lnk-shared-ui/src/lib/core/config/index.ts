@@ -17,3 +17,4 @@
 export * from './app-config.model';
 export * from './config.service';
 export * from './theme-loader.service';
+export * from './color-contrast';
