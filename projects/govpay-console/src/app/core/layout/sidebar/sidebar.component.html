@@ -1,5 +1,6 @@
-<div
+<aside
   id="main-navigation"
+  [attr.aria-label]="'Layout.Sidebar' | translate"
   class="fixed inset-y-0 left-0 z-40 flex flex-col bg-[var(--sidebar-bg)] text-[var(--sidebar-text)] border-r border-[var(--sidebar-border)] transition-all duration-150"
   [style.width]="collapsed() ? 'var(--sidebar-width-collapsed)' : 'var(--sidebar-width)'"
 >
@@ -122,4 +123,4 @@
       </div>
     }
   </div>
-</div>
+</aside>

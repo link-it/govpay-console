@@ -13,6 +13,28 @@ versioning [Semantic Versioning](https://semver.org/lang/it/).
 
 ---
 
+## [0.39.1] — 2026-12-02
+
+### Corretto
+
+Contrasto della barra filtri (link-it/govpay-console#54, run 74 della pipeline
+di accessibilità).
+
+- **`lnk-search-chip`**: in tema scuro il testo del chip era il primary scurito
+  sul fondo scuro (contrasto 1.7-2.0:1); ora è il primary schiarito al 40%
+  (>= 4.5:1). Tolta l'`opacity: .8` dall'etichetta ("Da:"), che portava il
+  contrasto al limite e non era stimabile dagli strumenti: etichetta e valore si
+  distinguono per il peso.
+- **`lnk-search-pill`**: a pannello aperto il contatore dei filtri si inverte
+  (fondo bianco, testo primary) al posto del velo bianco al 25%, che scendeva a
+  3.6:1. Testo e fondo del contatore restano senza `color-mix()`: il valore
+  calcolato (`color(srgb …)`) non è leggibile da axe e IBM Equal Access.
+
+### Aggiunto
+
+- Chiave i18n `Layout.Sidebar` ("Barra laterale" / "Sidebar"), nome del
+  landmark della barra laterale nei consumer.
+
 ## [0.39.0] — 2026-11-30
 
 ### Corretto
