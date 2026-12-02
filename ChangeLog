@@ -1,3 +1,40 @@
+2026-12-02  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] fix: contrasto del primary come colore del testo in tema scuro
+    (issue #54). `#d32637` sullo sfondo scuro arrivava a 3.94:1 (es. "Mostra
+    totale" negli elenchi). Nuovo token `--primary-text`, calcolato dal tema
+    attivo (schiarito in tema scuro, almeno 4.5:1 su sfondo, card e muted) e
+    usato per link, voci attive dei menu e della barra filtri, barra di
+    navigazione mobile, icone delle impostazioni e link del dettaglio
+    pagamento. `--primary` resta il colore del brand per pulsanti, bordi e
+    focus. Libreria `@linkit/shared-ui` 0.40.0.
+    - Tema `govpay-a11y`, blocco `dark`: pulsanti primari e pillola delle
+      schede su `#d32637` (bianco 5.12:1; prima `#ff4050`, 3.44:1), voce
+      attiva della barra laterale e `danger` su `#ff6b78` (prima 4.25:1 e
+      3.49:1 sulla card scura).
+
+  * [Frontend] fix: accessibilità, segnalazioni rimaste dal run 74 della
+    pipeline (issue #54).
+    - Barra laterale: torna un `<aside>` con nome ("Barra laterale") che
+      contiene logo, navigazione, menu utente e versione; prima logo e
+      versione erano fuori da ogni landmark.
+    - Dashboard: i titoli delle card non sono più `h3` dentro un pulsante
+      (saltavano un livello rispetto all'`h1`, e un titolo non può stare in
+      un pulsante).
+    - Dettaglio pendenza: la colonna dei pulsanti di espansione delle voci ha
+      un'intestazione per gli screen reader.
+    - Card SLA della dashboard: nome e codice del metodo vanno a capo invece
+      di essere troncati, anche con la spaziatura del testo aumentata (WCAG
+      1.4.12).
+    - Barra filtri: contrasto del contatore dei filtri (a pannello aperto
+      3.6:1) e dei chip in tema scuro (1.7:1); etichetta dei chip senza
+      trasparenza. Libreria `@linkit/shared-ui` 0.39.1.
+    - Analisi gov-a11y: `ci/a11y/targets.json` allineato al target di
+      gov-a11y usato dalla pipeline (blocco `defaults`: WCAG 2.2 AA più
+      `best-practice`, IBM Equal Access, gate `minor`); README, workflow
+      d'esempio e script `a11y` non passano più `--tags` e `--fail-on`, che
+      scavalcavano quelle opzioni.
+
 2026-12-01  Giuliano Pintori <pintori@link.it>
 
   * [Frontend] Ramo 4.4.x: tolto il campo "Pagamento dal sito dell'ente"

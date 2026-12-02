@@ -224,7 +224,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       cursor: pointer;
       transition: color .12s;
     }
-    .pill__lead:hover { color: var(--sb-primary); }
+    .pill__lead:hover { color: var(--sb-primary-text); }
 
     /* Area scrollabile con chip + query: occupa lo spazio residuo, si restringe
        e scrolla orizzontalmente insieme. I chip e il placeholder non editabile
@@ -359,7 +359,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       cursor: pointer;
     }
     .pill__sortitem:hover { background: var(--sb-chip); }
-    .pill__sortitem.is-active { color: var(--sb-primary); font-weight: 600; }
+    .pill__sortitem.is-active { color: var(--sb-primary-text); font-weight: 600; }
 
     .pill__divider {
       width: 1px;
@@ -389,6 +389,11 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       background: var(--sb-primary);
       color: #fff;
     }
+    /* Contatore: bianco su primary. A pannello aperto il pulsante è primary e
+       il contatore si inverte (fondo bianco, testo primary): il velo bianco al
+       25% di prima scendeva a ~3.6:1. Niente color-mix() su testo e fondo del
+       contatore: il valore calcolato è color(srgb …), che gli strumenti di
+       analisi (axe, IBM Equal Access) non sanno leggere. */
     .pill__count {
       padding: 0 6px;
       border-radius: 999px;
@@ -397,7 +402,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       font-size: 11px;
       font-weight: 700;
     }
-    .pill__filters--on .pill__count { background: rgba(255, 255, 255, .25); }
+    .pill__filters--on .pill__count { background: #fff; color: var(--sb-primary); }
 
     /* Riflusso a 320px (WCAG 1.4.10): su schermi stretti la barra si compatta,
        l'etichetta "Filtri" resta solo per gli screen reader e il campo di
@@ -548,6 +553,8 @@ export class SearchPillComponent {
       // che può non essere definita nel tema del consumer.
       '--sb-primary-hover:color-mix(in srgb, var(--primary) 85%, #000)',
       '--sb-primary-soft:color-mix(in srgb, var(--primary) 12%, transparent)',
+      // Primary come colore del testo (leggibile anche in tema scuro), da ThemeLoaderService.
+      '--sb-primary-text:var(--primary-text, var(--primary))',
       '--sb-surface:var(--card-bg)',
       '--sb-surface-muted:var(--muted)',
       '--sb-border:var(--border)',

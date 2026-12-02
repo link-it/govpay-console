@@ -52,7 +52,7 @@
             <li>
               <a
                 [routerLink]="['/pendenze', pend.idDominio, pend.numeroAvviso || pend.iuv]"
-                class="font-mono text-xs text-[var(--primary)] hover:underline"
+                class="font-mono text-xs text-[var(--primary-text)] hover:underline"
               >
                 {{ pend.numeroAvviso || pend.iuv }}
               </a>
@@ -74,7 +74,7 @@
                 [routerLink]="ric.ccp
                   ? ['/ricevute', ric.idDominio, ric.iuv, ric.ccp]
                   : ['/ricevute', ric.idDominio, ric.iuv]"
-                class="font-mono text-xs text-[var(--primary)] hover:underline"
+                class="font-mono text-xs text-[var(--primary-text)] hover:underline"
               >
                 {{ ric.iuv }}
               </a>
