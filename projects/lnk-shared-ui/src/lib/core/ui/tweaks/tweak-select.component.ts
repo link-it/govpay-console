@@ -109,8 +109,8 @@ export interface TweakSelectOption {
       cursor: pointer;
     }
     .sel__item:hover { background: var(--muted); }
-    .sel__item--active { color: var(--primary); font-weight: 600; }
-    .sel__check { color: var(--primary); flex-shrink: 0; }
+    .sel__item--active { color: var(--primary-text, var(--primary)); font-weight: 600; }
+    .sel__check { color: var(--primary-text, var(--primary)); flex-shrink: 0; }
   `,
   template: `
     <button

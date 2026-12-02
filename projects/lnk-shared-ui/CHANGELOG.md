@@ -13,6 +13,30 @@ versioning [Semantic Versioning](https://semver.org/lang/it/).
 
 ---
 
+## [0.40.0] — 2026-12-02
+
+### Aggiunto
+
+- **`--primary-text`**: il primary usato come colore del testo. Lo imposta
+  `ThemeLoaderService.applyBranding()` come valore esadecimale: è il colore del
+  brand se ha almeno 4.5:1 su sfondo, card e muted del tema attivo, altrimenti
+  il colore schiarito (tema scuro) o scurito (tema chiaro) quanto basta.
+  `--primary` resta il colore del brand per pulsanti, bordi e anelli di focus.
+- `color-contrast`: `parseColor`, `contrastRatio`, `readableOn` (contrasto
+  WCAG calcolato in TypeScript, esportati).
+
+### Corretto
+
+- In tema scuro il testo in `--primary` scendeva sotto 4.5:1 (es. `#d32637`
+  su `#020617`: 3.94:1; link-it/govpay-console#54). Usano ora
+  `var(--primary-text, var(--primary))`: pulsante "Mostra totale" di
+  `lnk-page-header`, celle link di `lnk-data-table`, opzione attiva e spunta
+  di `lnk-select`, spunta di `lnk-language-menu`, `lnk-tweak-select`,
+  `.lnk-link-hover`, e in `lnk-search-pill`/`lnk-search-field` (nuovo token
+  `--sb-primary-text`) etichetta del campo attivo, voce attiva dei menu e
+  dell'ordinamento, pulsante iniziale al passaggio del mouse. Il valore è un
+  esadecimale e non un `color-mix()`, così axe e IBM Equal Access lo leggono.
+
 ## [0.39.1] — 2026-12-02
 
 ### Corretto
