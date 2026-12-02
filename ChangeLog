@@ -1,5 +1,18 @@
 2026-12-02  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
+  * [Frontend] fix: contrasto del primary come colore del testo in tema scuro
+    (issue #54). `#d32637` sullo sfondo scuro arrivava a 3.94:1 (es. "Mostra
+    totale" negli elenchi). Nuovo token `--primary-text`, calcolato dal tema
+    attivo (schiarito in tema scuro, almeno 4.5:1 su sfondo, card e muted) e
+    usato per link, voci attive dei menu e della barra filtri, barra di
+    navigazione mobile, icone delle impostazioni e link del dettaglio
+    pagamento. `--primary` resta il colore del brand per pulsanti, bordi e
+    focus. Libreria `@linkit/shared-ui` 0.40.0.
+    - Tema `govpay-a11y`, blocco `dark`: pulsanti primari e pillola delle
+      schede su `#d32637` (bianco 5.12:1; prima `#ff4050`, 3.44:1), voce
+      attiva della barra laterale e `danger` su `#ff6b78` (prima 4.25:1 e
+      3.49:1 sulla card scura).
+
   * [Frontend] fix: accessibilità, segnalazioni rimaste dal run 74 della
     pipeline (issue #54).
     - Barra laterale: torna un `<aside>` con nome ("Barra laterale") che

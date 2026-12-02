@@ -195,7 +195,7 @@ import { SearchField, SearchPillLabels, DEFAULT_LABELS } from './search-pill.typ
       color: var(--sb-text-muted);
       transition: color .12s;
     }
-    .fld[data-focus='1'] .fld__label { color: var(--sb-primary); }
+    .fld[data-focus='1'] .fld__label { color: var(--sb-primary-text); }
 
     .fld__control {
       display: flex;
@@ -351,15 +351,15 @@ import { SearchField, SearchPillLabels, DEFAULT_LABELS } from './search-pill.typ
     .menu__item:hover { background: var(--sb-chip); }
     .menu__item--active {
       background: var(--sb-primary-soft);
-      color: var(--sb-primary);
+      color: var(--sb-primary-text);
       font-weight: 600;
     }
     .menu__item--active:hover { background: var(--sb-primary-soft); }
     .menu__item--empty { color: var(--sb-text-subtle); }
     .menu__icon { color: var(--sb-text-muted); flex-shrink: 0; }
-    .menu__item--active .menu__icon { color: var(--sb-primary); }
+    .menu__item--active .menu__icon { color: var(--sb-primary-text); }
     .menu__label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .menu__check { color: var(--sb-primary); flex-shrink: 0; }
+    .menu__check { color: var(--sb-primary-text); flex-shrink: 0; }
     .menu__empty { padding: 16px; font-size: 13px; color: var(--sb-text-subtle); text-align: center; }
   `],
 })
