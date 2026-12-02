@@ -89,7 +89,7 @@
       @if (clickable() && col.link) {
         <button
           type="button"
-          class="text-left cursor-pointer transition-colors hover:text-[var(--primary)] focus-visible:text-[var(--primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] rounded-sm"
+          class="text-left cursor-pointer transition-colors hover:text-[var(--primary-text,var(--primary))] focus-visible:text-[var(--primary-text,var(--primary))] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] rounded-sm"
           (click)="onLinkClick(row, $event)"
         >
           @if (col.cell; as elem) {

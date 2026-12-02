@@ -62,7 +62,7 @@ const TITLE_SIZE_PRESETS: Record<string, string> = {
             @if (countLoading()) {
               <lnk-loading [inline]="true" size="sm" [labelKey]="null" />
             } @else {
-              <button type="button" class="text-sm font-medium text-[var(--primary)] hover:underline whitespace-nowrap"
+              <button type="button" class="text-sm font-medium text-[var(--primary-text,var(--primary))] hover:underline whitespace-nowrap"
                 (click)="requestCount.emit()">{{ showTotalKey() | translate }}</button>
             }
           }

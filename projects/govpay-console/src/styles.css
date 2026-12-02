@@ -23,6 +23,9 @@
 :root {
   /* Brand */
   --primary: #ff4050;
+  /* Primary come colore del testo: ThemeLoaderService lo ricalcola sul tema attivo
+     (schiarito in tema scuro) perché resti >= 4.5:1. */
+  --primary-text: var(--primary);
   --primary-foreground: #ffffff;
   --secondary: #213349;
   --secondary-foreground: #ffffff;
@@ -612,7 +615,7 @@ a {
 }
 .lnk-link-hover:hover,
 .lnk-link-hover:focus-visible {
-  color: var(--primary);
+  color: var(--primary-text);
 }
 
 /* ==========================================================================

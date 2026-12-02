@@ -224,7 +224,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       cursor: pointer;
       transition: color .12s;
     }
-    .pill__lead:hover { color: var(--sb-primary); }
+    .pill__lead:hover { color: var(--sb-primary-text); }
 
     /* Area scrollabile con chip + query: occupa lo spazio residuo, si restringe
        e scrolla orizzontalmente insieme. I chip e il placeholder non editabile
@@ -359,7 +359,7 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
       cursor: pointer;
     }
     .pill__sortitem:hover { background: var(--sb-chip); }
-    .pill__sortitem.is-active { color: var(--sb-primary); font-weight: 600; }
+    .pill__sortitem.is-active { color: var(--sb-primary-text); font-weight: 600; }
 
     .pill__divider {
       width: 1px;
@@ -553,6 +553,8 @@ export class SearchPillComponent {
       // che può non essere definita nel tema del consumer.
       '--sb-primary-hover:color-mix(in srgb, var(--primary) 85%, #000)',
       '--sb-primary-soft:color-mix(in srgb, var(--primary) 12%, transparent)',
+      // Primary come colore del testo (leggibile anche in tema scuro), da ThemeLoaderService.
+      '--sb-primary-text:var(--primary-text, var(--primary))',
       '--sb-surface:var(--card-bg)',
       '--sb-surface-muted:var(--muted)',
       '--sb-border:var(--border)',
