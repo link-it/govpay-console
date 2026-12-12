@@ -1,3 +1,12 @@
+2026-12-12  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] fix: contatore dei filtri fra i casi da verificare di axe
+    (issue #54, run 78 della pipeline). L'area del testo del contatore (17px)
+    usciva dal box (interlinea 16.5px), quindi axe non ricavava lo sfondo.
+    Inoltre la stima di gov-a11y contava i pixel degli angoli arrotondati
+    (3.75:1). Ora il contatore ha interlinea 20px; il contrasto resta 5.12:1.
+    Libreria `@linkit/shared-ui` 0.40.1.
+
 2026-12-02  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] fix: contrasto del primary come colore del testo in tema scuro
