@@ -393,9 +393,14 @@ import { DENSITY_TOKENS } from './search-pill.tokens';
        il contatore si inverte (fondo bianco, testo primary): il velo bianco al
        25% di prima scendeva a ~3.6:1. Niente color-mix() su testo e fondo del
        contatore: il valore calcolato è color(srgb …), che gli strumenti di
-       analisi (axe, IBM Equal Access) non sanno leggere. */
+       analisi (axe, IBM Equal Access) non sanno leggere.
+       Interlinea 20px: con 1.5 × 11px (16.5px) l'area del testo (17px) usciva
+       dal box, axe non ricavava lo sfondo e lasciava il contatore fra i casi da
+       verificare; il box più alto tiene anche gli angoli arrotondati lontani dalla
+       cifra, che altrimenti finivano nella stima del contrasto di gov-a11y. */
     .pill__count {
-      padding: 0 6px;
+      padding: 0 7px;
+      line-height: 20px;
       border-radius: 999px;
       background: var(--sb-primary);
       color: #fff;

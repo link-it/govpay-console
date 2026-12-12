@@ -13,6 +13,19 @@ versioning [Semantic Versioning](https://semver.org/lang/it/).
 
 ---
 
+## [0.40.1] — 2026-12-12
+
+### Corretto
+
+- **`lnk-search-pill`**: il contatore dei filtri restava fra i casi da
+  verificare di axe (`color-contrast`, run 78 della pipeline di accessibilità,
+  link-it/govpay-console#54). Con interlinea 16.5px (1.5 × 11px) l'area del testo
+  (17px) usciva dal box del contatore e axe non ricavava lo sfondo. Ora il
+  contatore ha interlinea 20px e padding orizzontale 7px. Axe misura 5.11:1. La
+  stima di gov-a11y sullo sfondo reale non conta più i pixel degli angoli
+  arrotondati, che davano 3.75:1. Il contrasto è lo stesso di prima: bianco su
+  primary, o primary su bianco a pannello aperto.
+
 ## [0.40.0] — 2026-12-02
 
 ### Aggiunto
