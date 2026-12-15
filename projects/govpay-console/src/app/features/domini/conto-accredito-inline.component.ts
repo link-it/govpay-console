@@ -10,25 +10,29 @@
  */
 
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgTemplateOutlet } from '@angular/common';
+import { NgIcon } from '@ng-icons/core';
 import { catchError, of } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
-import { SnackbarService, InfoGridComponent, RequiredLabelDirective, type InfoGridItem } from '@linkit/shared-ui';
+import { SnackbarService, InfoGridComponent, RequiredLabelDirective, formatDateTime, type InfoGridItem } from '@linkit/shared-ui';
 import { problemDetail } from '@core/models';
 import { InlineEditCardComponent } from '@core/ui/inline-edit-card/inline-edit-card.component';
-import { PagopaConsoleApi } from '@feature/pagopa';
+import { statoIbanPagopa, type IbanPagoPa } from '@feature/pagopa';
 import { DominiConsoleApi } from './domini.console-api';
 import type { ContoAccredito, ContoAccreditoCreate, ContoAccreditoReplace, ContoAccreditoSummary } from './dominio.model';
 
 const IBAN_PATTERN = /^.{1,35}$/;
+/** Lunghezza minima di un IBAN: sotto non ha senso dire "non censito" mentre si scrive. */
+const IBAN_MIN = 15;
 
 /** Card view/edit inline di un conto di accredito (o form di creazione se `conto` è null). */
 @Component({
   selector: 'lnk-conto-accredito-inline',
   standalone: true,
-  imports: [ReactiveFormsModule, NgTemplateOutlet, TranslatePipe, InfoGridComponent, InlineEditCardComponent, RequiredLabelDirective],
+  imports: [ReactiveFormsModule, NgTemplateOutlet, NgIcon, TranslatePipe, InfoGridComponent, InlineEditCardComponent, RequiredLabelDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block' },
   templateUrl: './conto-accredito-inline.component.html',
@@ -36,16 +40,22 @@ const IBAN_PATTERN = /^.{1,35}$/;
 export class ContoAccreditoInlineComponent {
   private readonly fb = inject(FormBuilder);
   private readonly api = inject(DominiConsoleApi);
-  private readonly pagopa = inject(PagopaConsoleApi);
   private readonly snackbar = inject(SnackbarService);
   private readonly translate = inject(TranslateService);
 
   readonly idDominio = input.required<string>();
   readonly conto = input<ContoAccreditoSummary | null>(null);
 
-  /** IBAN abilitati su pagoPA per il dominio (datalist di suggerimento in creazione). */
-  readonly ibanSuggeriti = signal<string[]>([]);
-  private ibanLoaded = false;
+  /**
+   * IBAN pagoPA del dominio (`GET /pagopa/iban`), caricati una volta dal
+   * dettaglio dominio. `null` = non ancora caricati o non disponibili.
+   */
+  readonly ibanPagopa = input<IbanPagoPa[] | null>(null);
+
+  /** IBAN attivi su pagoPA (datalist di suggerimento in creazione). */
+  readonly ibanSuggeriti = computed(() => (this.ibanPagopa() ?? []).filter((i) => i.attivo).map((i) => i.iban));
+  /** IBAN disabilitati su pagoPA (per spiegare una lista di suggerimenti vuota). */
+  readonly ibanDisabilitati = computed(() => (this.ibanPagopa() ?? []).filter((i) => !i.attivo).length);
 
   readonly saved = output<void>();
   readonly cancelCreate = output<void>();
@@ -73,6 +83,28 @@ export class ContoAccreditoInlineComponent {
     autStampaPosteItaliane: [''],
   });
 
+  private readonly ibanDigitato = toSignal(this.form.controls.ibanAccredito.valueChanges, { initialValue: '' });
+
+  /** Stato pagoPA dell'IBAN scritto nel form di creazione (avviso sotto il campo). */
+  readonly statoIbanDigitato = computed(() => {
+    const iban = this.ibanDigitato().replace(/\s+/g, '');
+    if (iban.length < IBAN_MIN) return null;
+    const esito = statoIbanPagopa(iban, this.ibanPagopa());
+    return esito ? { ...esito, data: formatDateTime(esito.dataUltimaVerificaPagopa) } : null;
+  });
+
+  /** Stato pagoPA del conto esistente (riga della vista). */
+  private readonly statoConto = computed(() => statoIbanPagopa(this.conto()?.ibanAccredito, this.ibanPagopa()));
+
+  private statoContoLabel(): string | undefined {
+    const esito = this.statoConto();
+    if (!esito) return undefined;
+    const data = formatDateTime(esito.dataUltimaVerificaPagopa);
+    if (esito.stato === 'attivo') return this.translate.instant('PagoPA.Iban.StatoAttivo', { data });
+    if (esito.stato === 'disabilitato') return this.translate.instant('PagoPA.Iban.StatoDisabilitato', { data });
+    return this.translate.instant('PagoPA.Iban.StatoNonCensito');
+  }
+
   readonly viewItems = computed<InfoGridItem[]>(() => {
     const c = this.conto();
     if (!c) return [];
@@ -87,6 +119,7 @@ export class ContoAccreditoInlineComponent {
       { labelKey: 'Domini.ContiAccredito.AutStampaPosteItaliane', value: d?.autStampaPosteItaliane, hide: !d?.autStampaPosteItaliane },
       { labelKey: 'Domini.ContiAccredito.Postale', value: yesno(d?.postale), hide: !d },
       { labelKey: 'Domini.ContiAccredito.Abilitato', value: yesno(c.abilitato) },
+      { labelKey: 'Domini.ContiAccredito.StatoPagopa', value: this.statoContoLabel(), hide: !this.statoConto() },
     ];
   });
 
@@ -96,17 +129,6 @@ export class ContoAccreditoInlineComponent {
       if (c) {
         this.form.controls.ibanAccredito.disable();
         this.form.patchValue({ ibanAccredito: c.ibanAccredito, descrizione: c.descrizione ?? '', abilitato: c.abilitato ?? true }, { emitEvent: false });
-      }
-    });
-    // In creazione: carica una volta gli IBAN pagoPA del dominio come suggerimenti.
-    effect(() => {
-      const idDominio = this.idDominio();
-      if (this.isCreate() && idDominio && !this.ibanLoaded) {
-        this.ibanLoaded = true;
-        this.pagopa
-          .listIban(idDominio)
-          .pipe(catchError(() => of([])))
-          .subscribe((ibans) => this.ibanSuggeriti.set(ibans.filter((i) => i.attivo).map((i) => i.iban)));
       }
     });
     // Carica una volta il dettaglio completo: serve sia alla vista sia alla modifica.
