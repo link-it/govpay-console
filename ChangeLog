@@ -13,6 +13,11 @@
       disabilitato o non censito su pagoPA (non blocca il salvataggio);
       spiegazione quando non ci sono IBAN attivi o nessun IBAN su pagoPA.
     - `auxDigit` obbligatorio nel modello `EnteCreditore`, come nella spec.
+    - Suggerimenti IBAN: "IBAN abilitati su pagoPA: N" al posto di "N IBAN
+      abilitati su pagoPA", che con un solo IBAN dava "1 IBAN abilitati".
+    - Box "Cerca su pagoPA" del form Dominio con lo sfondo delle card (prima
+      trasparente, poco leggibile) e messaggio di precompilazione staccato dal
+      campo di ricerca.
 
 2026-12-12  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 

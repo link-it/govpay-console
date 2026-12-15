@@ -41,6 +41,8 @@ const SEARCH_LIMIT = 10;
   standalone: true,
   imports: [NgIcon, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Blocco: da elemento inline il margine di `space-y-*` del contenitore non si applica.
+  host: { class: 'block' },
   templateUrl: './ente-creditore-lookup.component.html',
 })
 export class EnteCreditoreLookupComponent {
