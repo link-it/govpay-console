@@ -20,6 +20,14 @@
           <div class="rounded-lg border border-dashed border-[var(--border)] bg-[var(--muted)]/40 p-4 space-y-2">
             <p class="text-xs text-[var(--muted-foreground)]">{{ 'PagoPA.EnteCreditore.FormHint' | translate }}</p>
             <lnk-ente-creditore-lookup (selected)="onEnteCreditoreSelected($event)" />
+            <div role="status">
+              @if (precompilazione(); as p) {
+                <p class="flex items-start gap-2 rounded-md px-3 py-2 text-xs bg-[var(--status-info-bg)] text-[var(--status-info-text)]">
+                  <ng-icon name="bootstrapInfoCircle" size="0.875rem" class="mt-px shrink-0" aria-hidden="true" />
+                  <span>{{ 'PagoPA.EnteCreditore.PrecompilatoDa' | translate: p }}</span>
+                </p>
+              }
+            </div>
           </div>
         }
         <lnk-detail-section variant="plain" titleDivider titleKey="Domini.Detail.Generali">
