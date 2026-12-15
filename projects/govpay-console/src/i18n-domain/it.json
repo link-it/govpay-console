@@ -1917,7 +1917,7 @@
       "PrecompilatoDa": "Campi precompilati con l’anagrafica pagoPA di {{ente}}, aggiornata il {{data}}. Puoi modificarli prima di salvare."
     },
     "Iban": {
-      "Suggerimenti": "{{count}} IBAN abilitati su pagoPA",
+      "Suggerimenti": "IBAN abilitati su pagoPA: {{count}}",
       "NessunIban": "Nessun IBAN censito su pagoPA per questo dominio.",
       "NessunAttivo": "Nessuno degli IBAN pagoPA di questo dominio è attivo.",
       "Attivo": "Attivo su pagoPA (verifica del {{data}}).",
