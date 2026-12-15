@@ -33,7 +33,7 @@ export interface EnteCreditore {
   /** Identificativo della stazione associata su pagoPA. */
   stationId?: string;
   /** Cifra ausiliaria del numero avviso. */
-  auxDigit?: string;
+  auxDigit: string;
   /** Codice di segregazione. */
   segregationCode?: string;
   /** Codice CBILL. */
