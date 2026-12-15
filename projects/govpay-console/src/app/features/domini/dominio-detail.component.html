@@ -110,7 +110,7 @@
       </div>
 
       @if (showCreateConto()) {
-        <lnk-conto-accredito-inline [idDominio]="d.idDominio" [conto]="null" (saved)="onContoAccreditoSaved()" (cancelCreate)="showCreateConto.set(false)" />
+        <lnk-conto-accredito-inline [idDominio]="d.idDominio" [conto]="null" [ibanPagopa]="ibanPagopa()" (saved)="onContoAccreditoSaved()" (cancelCreate)="showCreateConto.set(false)" />
       }
 
       @if (contiLoading() && !contiAccredito()) {
@@ -120,7 +120,7 @@
       } @else if (contiAccredito(); as conti) {
         <div class="flex flex-col gap-4">
           @for (c of conti; track c.ibanAccredito) {
-            <lnk-conto-accredito-inline [idDominio]="d.idDominio" [conto]="c" (saved)="onContoAccreditoSaved()" />
+            <lnk-conto-accredito-inline [idDominio]="d.idDominio" [conto]="c" [ibanPagopa]="ibanPagopa()" (saved)="onContoAccreditoSaved()" />
           }
         </div>
       }
