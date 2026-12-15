@@ -1054,7 +1054,8 @@
       "Creato": "Conto di accredito creato.",
       "Aggiornato": "Conto di accredito aggiornato.",
       "SalvaErrore": "Salvataggio non riuscito.",
-      "ConflittoId": "Esiste già un conto con questo IBAN."
+      "ConflittoId": "Esiste già un conto con questo IBAN.",
+      "StatoPagopa": "Stato su pagoPA"
     },
     "TipoContabilita": {
       "CAPITOLO": "Capitolo",
@@ -1913,10 +1914,18 @@
       "Placeholder": "Denominazione o codice fiscale…",
       "NessunRisultato": "Nessun ente creditore trovato su pagoPA.",
       "FormHint": "Cerca l’ente su pagoPA per precompilare i campi del dominio.",
-      "Precompilato": "Campi precompilati dall’anagrafica pagoPA."
+      "PrecompilatoDa": "Campi precompilati con l’anagrafica pagoPA di {{ente}}, aggiornata il {{data}}. Puoi modificarli prima di salvare."
     },
     "Iban": {
-      "Suggerimenti": "{{count}} IBAN abilitati su pagoPA"
+      "Suggerimenti": "{{count}} IBAN abilitati su pagoPA",
+      "NessunIban": "Nessun IBAN censito su pagoPA per questo dominio.",
+      "NessunAttivo": "Nessuno degli IBAN pagoPA di questo dominio è attivo.",
+      "Attivo": "Attivo su pagoPA (verifica del {{data}}).",
+      "Disabilitato": "Disabilitato su pagoPA (verifica del {{data}}).",
+      "NonCensito": "Non censito su pagoPA per questo dominio.",
+      "StatoAttivo": "Attivo, verifica del {{data}}",
+      "StatoDisabilitato": "Disabilitato, verifica del {{data}}",
+      "StatoNonCensito": "Non censito"
     }
   },
   "ConnettoreAuth": {

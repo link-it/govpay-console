@@ -1,3 +1,19 @@
+2026-12-15  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] feat: completamento del censimento assistito pagoPA (issue #6
+    e #7).
+    - Form di creazione del Dominio: dopo la scelta dell'ente su pagoPA resta
+      un indicatore con la denominazione e la data dell'ultimo aggiornamento
+      dell'anagrafica (prima solo una notifica temporanea).
+    - Conti di accredito: il dettaglio del dominio legge una volta gli IBAN
+      pagoPA (`GET /pagopa/iban`) e li passa alle card. Ogni conto mostra lo
+      stato su pagoPA (attivo, disabilitato o non censito, con la data della
+      verifica) quando il dominio ha IBAN su pagoPA.
+    - Nuovo conto: avviso sotto il campo IBAN se l'IBAN scritto è
+      disabilitato o non censito su pagoPA (non blocca il salvataggio);
+      spiegazione quando non ci sono IBAN attivi o nessun IBAN su pagoPA.
+    - `auxDigit` obbligatorio nel modello `EnteCreditore`, come nella spec.
+
 2026-12-02  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] fix: contrasto del primary come colore del testo in tema scuro
