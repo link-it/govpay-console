@@ -1695,7 +1695,7 @@
       "PrecompilatoDa": "Fields pre-filled with the pagoPA registry data of {{ente}}, updated on {{data}}. You can change them before saving."
     },
     "Iban": {
-      "Suggerimenti": "{{count}} IBANs enabled on pagoPA",
+      "Suggerimenti": "IBANs enabled on pagoPA: {{count}}",
       "NessunIban": "No IBAN registered on pagoPA for this domain.",
       "NessunAttivo": "None of this domain’s pagoPA IBANs is active.",
       "Attivo": "Active on pagoPA (checked on {{data}}).",
