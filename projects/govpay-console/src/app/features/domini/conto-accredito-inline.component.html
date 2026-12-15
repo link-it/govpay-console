@@ -10,8 +10,27 @@
           }
         </datalist>
         <span class="text-xs text-[var(--muted-foreground)]">{{ 'PagoPA.Iban.Suggerimenti' | translate: { count: ibanSuggeriti().length } }}</span>
+      } @else if (ibanDisabilitati()) {
+        <span class="text-xs text-[var(--muted-foreground)]">{{ 'PagoPA.Iban.NessunAttivo' | translate }}</span>
+      } @else if (ibanPagopa()?.length === 0) {
+        <span class="text-xs text-[var(--muted-foreground)]">{{ 'PagoPA.Iban.NessunIban' | translate }}</span>
       }
     </label>
+    <div role="status">
+      @if (statoIbanDigitato(); as e) {
+        @if (e.stato === 'attivo') {
+          <p class="flex items-start gap-2 rounded-md px-3 py-2 text-xs bg-[var(--status-success-bg)] text-[var(--status-success-text)]">
+            <ng-icon name="bootstrapCheckCircle" size="0.875rem" class="mt-px shrink-0" aria-hidden="true" />
+            <span>{{ 'PagoPA.Iban.Attivo' | translate: { data: e.data } }}</span>
+          </p>
+        } @else {
+          <p class="flex items-start gap-2 rounded-md px-3 py-2 text-xs bg-[var(--status-warning-bg)] text-[var(--status-warning-text)]">
+            <ng-icon name="bootstrapExclamationTriangle" size="0.875rem" class="mt-px shrink-0" aria-hidden="true" />
+            <span>{{ (e.stato === 'disabilitato' ? 'PagoPA.Iban.Disabilitato' : 'PagoPA.Iban.NonCensito') | translate: { data: e.data } }}</span>
+          </p>
+        }
+      }
+    </div>
     <ng-container [ngTemplateOutlet]="anagrafica" />
     <label class="flex items-center gap-2"><input type="checkbox" formControlName="abilitato" class="h-4 w-4 accent-[var(--primary)]" /><span class="text-sm">{{ 'Domini.ContiAccredito.Abilitato' | translate }}</span></label>
     <div class="flex items-center gap-2">

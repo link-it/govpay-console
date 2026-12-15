@@ -1,3 +1,33 @@
+2026-12-15  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] feat: completamento del censimento assistito pagoPA (issue #6
+    e #7).
+    - Form di creazione del Dominio: dopo la scelta dell'ente su pagoPA resta
+      un indicatore con la denominazione e la data dell'ultimo aggiornamento
+      dell'anagrafica (prima solo una notifica temporanea).
+    - Conti di accredito: il dettaglio del dominio legge una volta gli IBAN
+      pagoPA (`GET /pagopa/iban`) e li passa alle card. Ogni conto mostra lo
+      stato su pagoPA (attivo, disabilitato o non censito, con la data della
+      verifica) quando il dominio ha IBAN su pagoPA.
+    - Nuovo conto: avviso sotto il campo IBAN se l'IBAN scritto è
+      disabilitato o non censito su pagoPA (non blocca il salvataggio);
+      spiegazione quando non ci sono IBAN attivi o nessun IBAN su pagoPA.
+    - `auxDigit` obbligatorio nel modello `EnteCreditore`, come nella spec.
+    - Suggerimenti IBAN: "IBAN abilitati su pagoPA: N" al posto di "N IBAN
+      abilitati su pagoPA", che con un solo IBAN dava "1 IBAN abilitati".
+    - Box "Cerca su pagoPA" del form Dominio con lo sfondo delle card (prima
+      trasparente, poco leggibile) e messaggio di precompilazione staccato dal
+      campo di ricerca.
+
+2026-12-12  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] fix: contatore dei filtri fra i casi da verificare di axe
+    (issue #54, run 78 della pipeline). L'area del testo del contatore (17px)
+    usciva dal box (interlinea 16.5px), quindi axe non ricavava lo sfondo.
+    Inoltre la stima di gov-a11y contava i pixel degli angoli arrotondati
+    (3.75:1). Ora il contatore ha interlinea 20px; il contrasto resta 5.12:1.
+    Libreria `@linkit/shared-ui` 0.40.1.
+
 2026-12-02  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] fix: contrasto del primary come colore del testo in tema scuro

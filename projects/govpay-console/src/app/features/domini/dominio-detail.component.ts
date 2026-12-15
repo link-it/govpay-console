@@ -31,6 +31,7 @@ import { problemDetail } from '@core/models';
 import { DominiConsoleApi } from './domini.console-api';
 import { EntrateConsoleApi } from '@feature/entrate/entrate.console-api';
 import { TipiPendenzaConsoleApi } from '@feature/tipi-pendenza/tipi-pendenza.console-api';
+import { PagopaConsoleApi, type IbanPagoPa } from '@feature/pagopa';
 import { UnitaOperativaInlineComponent } from './unita-operativa-inline.component';
 import { ContoAccreditoInlineComponent } from './conto-accredito-inline.component';
 import { EntrataDominioInlineComponent } from './entrata-dominio-inline.component';
@@ -67,6 +68,7 @@ export class DominioDetailComponent implements OnInit, OnDestroy {
   private readonly api = inject(DominiConsoleApi);
   private readonly entrateApi = inject(EntrateConsoleApi);
   private readonly tipiApi = inject(TipiPendenzaConsoleApi);
+  private readonly pagopaApi = inject(PagopaConsoleApi);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly system = inject(SystemFacade);
@@ -123,6 +125,9 @@ export class DominioDetailComponent implements OnInit, OnDestroy {
   /* ---- Conti di accredito (lazy) + creazione inline ---- */
   readonly contiAccredito = signal<ContoAccreditoSummary[] | null>(null);
   readonly contiLoading = signal(false);
+  /** IBAN pagoPA del dominio (stato dei conti e suggerimenti in creazione); `null` se non disponibili. */
+  readonly ibanPagopa = signal<IbanPagoPa[] | null>(null);
+  private ibanPagopaRichiesti = false;
   readonly showCreateConto = signal(false);
 
   /* ---- Entrate del dominio (lazy) + creazione inline ---- */
@@ -320,6 +325,13 @@ export class DominioDetailComponent implements OnInit, OnDestroy {
 
   private fetchContiAccredito(): void {
     this.contiLoading.set(true);
+    if (!this.ibanPagopaRichiesti) {
+      this.ibanPagopaRichiesti = true;
+      this.pagopaApi
+        .listIban(this.idDominio)
+        .pipe(catchError(() => of(null)))
+        .subscribe((lista) => this.ibanPagopa.set(lista));
+    }
     this.api
       .listContiAccredito(this.idDominio, { limit: 200 })
       .pipe(catchError(() => of({ results: [] as ContoAccreditoSummary[] })))

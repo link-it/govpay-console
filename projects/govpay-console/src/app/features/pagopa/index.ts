@@ -12,3 +12,4 @@
 export * from './pagopa.model';
 export * from './pagopa.console-api';
 export * from './ente-creditore-lookup.component';
+export * from './stato-iban-pagopa';

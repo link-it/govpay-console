@@ -24,6 +24,7 @@ import {
   PageHeaderComponent,
   ListStickyToolbarDirective,
   RequiredLabelDirective,
+  formatDateTime,
 } from '@linkit/shared-ui';
 import { problemDetail } from '@core/models';
 import { EnteCreditoreLookupComponent, type EnteCreditore } from '@feature/pagopa';
@@ -70,6 +71,8 @@ export class DominioFormComponent implements OnInit {
   readonly saving = signal(false);
   /** Valore corrente di `intermediato` (per gli asterischi di GLN e Stazione). */
   readonly intermediato = signal(true);
+  /** Ente pagoPA usato per precompilare il form (indicatore persistente sotto il lookup). */
+  readonly precompilazione = signal<{ ente: string; data: string } | null>(null);
 
   readonly form = this.fb.nonNullable.group({
     idDominio: ['', [Validators.required, Validators.pattern(ID_PATTERN)]],
@@ -206,7 +209,7 @@ export class DominioFormComponent implements OnInit {
       auxDigit: toNum(ente.auxDigit),
       segregationCode: toNum(ente.segregationCode),
     });
-    this.snackbar.success(this.translate.instant('PagoPA.EnteCreditore.Precompilato'));
+    this.precompilazione.set({ ente: ente.companyName, data: formatDateTime(ente.dataUltimoAggiornamento) });
   }
 
   /** Compone il body (Create/Replace condividono i campi tranne idDominio). */
