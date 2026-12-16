@@ -41,11 +41,17 @@ const SHOW_THRESHOLD = 200;
   standalone: true,
   imports: [NgIcon, TranslatePipe, LnkTooltipDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Ombra in un foglio di stile del componente e non in un attributo style:
+  // gli attributi style sono bloccati da una CSP senza 'unsafe-inline'.
+  styles: [`
+    .lnk-goto-top-shadow {
+      box-shadow: 0 12px 28px rgb(0 0 0 / 0.18), 0 4px 8px rgb(0 0 0 / 0.10), inset 0 0 0 1px rgb(255 255 255 / 0.18);
+    }
+  `],
   template: `
     <button
       type="button"
-      class="btn btn-primary btn-icon !rounded-full w-11 h-11 fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 transition-opacity duration-150"
-      style="box-shadow: 0 12px 28px rgb(0 0 0 / 0.18), 0 4px 8px rgb(0 0 0 / 0.10), inset 0 0 0 1px rgb(255 255 255 / 0.18);"
+      class="btn btn-primary btn-icon !rounded-full w-11 h-11 fixed bottom-20 right-4 lg:bottom-6 lg:right-6 z-40 transition-opacity duration-150 lnk-goto-top-shadow"
       [class.opacity-0]="!visible()"
       [class.pointer-events-none]="!visible()"
       [attr.inert]="!visible() ? '' : null"
