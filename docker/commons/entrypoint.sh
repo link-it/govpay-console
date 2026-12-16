@@ -163,11 +163,14 @@ fi
 # Policy di default, tarata sulla build di production:
 # - script-src 'self': nessuno script inline (inlineCritical disattivato in
 #   angular.json, altrimenti la build aggiunge uno <script> per i fogli CSS);
-# - style-src 'unsafe-inline': Angular, Material e CDK iniettano <style>;
+# - style-src 'nonce-{nonce}': Angular, Material e CDK iniettano <style> a
+#   runtime; Angular li marca con il nonce letto da ngCspNonce in index.html.
+#   {nonce} diventa $request_id di nginx, diverso a ogni richiesta, scritto
+#   sia nell'header sia in index.html (sub_filter su __CSP_NONCE__);
 # - img-src data: blob:: i loghi degli enti sono object URL;
 # - connect-src 'self': le API passano dal proxy /govpay-console-api/.
 #   Il login OAuth2 e' una navigazione verso l'IdP, non una chiamata.
-CSP_DEFAULT="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+CSP_DEFAULT="default-src 'self'; script-src 'self'; style-src 'self' 'nonce-{nonce}'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
 CSP_POLICY="${GOVPAY_CONSOLE_CSP:-${CSP_DEFAULT}}"
 
 # Il valore finisce tra doppi apici nella configurazione nginx: si rifiutano
@@ -176,6 +179,9 @@ if printf '%s' "${CSP_POLICY}" | grep -q '["\\$]' || [ "$(printf '%s' "${CSP_POL
     log_error "GOVPAY_CONSOLE_CSP contiene caratteri non ammessi (\", \\, \$ o a capo)"
     exit 1
 fi
+
+# {nonce} si sostituisce dopo il controllo, che rifiuta ogni $ scritto a mano.
+CSP_POLICY_NGINX=$(printf '%s' "${CSP_POLICY}" | sed 's/{nonce}/$request_id/g')
 
 case "${GOVPAY_CONSOLE_CSP_REPORT_ONLY:-false}" in
     true)  CSP_HEADER="Content-Security-Policy-Report-Only" ;;
@@ -193,6 +199,12 @@ esac
 NGINX_CONF="/etc/nginx/conf.d/default.conf"
 
 cat > "${NGINX_CONF}" <<EOF
+# index.html contiene il nonce della richiesta: non va messo in cache.
+map \$sent_http_content_type \$govpay_console_cache_control {
+    ~^text/html "no-store";
+    default     "";
+}
+
 server {
     listen ${SERVER_PORT};
     server_name _;
@@ -203,7 +215,8 @@ server {
     # e a quelle del proxy API. Le location non definiscono add_header propri,
     # quindi li ereditano tutti.
     server_tokens off;
-    add_header ${CSP_HEADER} "${CSP_POLICY}" always;
+    add_header ${CSP_HEADER} "${CSP_POLICY_NGINX}" always;
+    add_header Cache-Control \$govpay_console_cache_control always;
     add_header X-Frame-Options "DENY" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
@@ -212,6 +225,10 @@ server {
     gzip on;
     gzip_types text/plain text/css application/javascript application/json image/svg+xml;
     gzip_min_length 1024;
+
+    # Nonce della CSP: lo stesso valore dell'header in index.html.
+    sub_filter_once off;
+    sub_filter __CSP_NONCE__ \$request_id;
 
     location / {
         try_files \$uri \$uri/ /index.html;
