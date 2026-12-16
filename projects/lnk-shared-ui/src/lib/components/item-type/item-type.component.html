@@ -117,10 +117,9 @@
       >@if (elem().icon) {<ng-icon [name]="elem().icon!" size="1rem" />}{{ value() }}</span>
     }
     @case ('image') {
-      <span class="inline-flex items-center justify-center overflow-hidden border border-[var(--border)]"
+      <span class="inline-flex items-center justify-center overflow-hidden border border-[var(--border)] w-5 h-5"
             [class.rounded-sm]="elem().square"
             [class.rounded-full]="!elem().square"
-            style="width: 1.25rem; height: 1.25rem;"
             [lnkTooltip]="tooltip()"
             [lnkTooltipPosition]="tooltipPlacement()"
             [lnkTooltipDisabled]="!tooltip()">

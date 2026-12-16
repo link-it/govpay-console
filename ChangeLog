@@ -1,3 +1,17 @@
+2026-12-16  Giuliano Pintori <giuliano.pintori@link.it>
+
+  * [Docker] fix: Content Security Policy senza 'unsafe-inline' in style-src
+    (alert OWASP ZAP 10055).
+    - style-src ammette gli stili con il nonce della richiesta: nginx
+      sostituisce {nonce} con $request_id nell'header e il segnaposto
+      __CSP_NONCE__ in index.html (ngCspNonce su <lnk-root> e <style> della
+      schermata di caricamento).
+    - Le pagine HTML hanno Cache-Control: no-store.
+    - Tre attributi style dei template (intestazione della tabella, pulsante
+      "torna su", icona del tipo) sostituiti da classi.
+    - README: policy di default, esempio nginx con il nonce, Apache con
+      'unsafe-inline'.
+
 2026-12-15  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] feat: completamento del censimento assistito pagoPA (issue #6
