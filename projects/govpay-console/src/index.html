@@ -15,7 +15,7 @@
     sovrascrivi le CSS variables `--app-loading-*` nel blocco `:root` qui
     sotto. Default: brand GovPay (coral su fondo accent-light).
   -->
-  <style>
+  <style nonce="__CSP_NONCE__">
     :root {
       --app-loading-bg-from: #f4f8fa;
       --app-loading-bg-to: #cce3ed;
@@ -81,7 +81,7 @@
 
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
-  <lnk-root></lnk-root>
+  <lnk-root ngCspNonce="__CSP_NONCE__"></lnk-root>
 
   <!-- Loading indicator -->
   <div class="app-loading">
