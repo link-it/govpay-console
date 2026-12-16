@@ -197,7 +197,7 @@ Variabili d'ambiente lette dall'entrypoint (`docker/commons/entrypoint.sh`), che
 | `GOVPAY_CONSOLE_BASE_PATH` | no | `/` | Base path da cui è servita la console, es. `/govpay-console` per un'installazione su `https://host/govpay-console/`. Viene scritto nel tag `<base href>` di `index.html`; ammessi solo caratteri validi in un path |
 | `GOVPAY_API_BACKEND` | no | - | Se valorizzata, nginx fa da reverse proxy per `/govpay-console-api/` verso questo backend (es. `https://govpay.example.org`), evitando problemi di CORS. Se vuota la console chiama `GOVAPI.GOVPAY` direttamente |
 | `GOVPAY_API_BACKEND_PATH` | no | `/govpay/console-api` | Path upstream sul backend a cui mappare `/govpay-console-api/*`, come dichiarato in `openapi.yaml` di govpay-console-api. Usare `/` se il backend serve gli endpoint alla radice: il prefisso viene rimosso prima dell'inoltro |
-| `GOVPAY_CONSOLE_CSP` | no | policy restrittiva (vedi [Header di sicurezza](#header-di-sicurezza)) | Content Security Policy inviata da nginx. Va estesa se la console chiama le API o carica font e immagini da un'altra origine. Non può contenere `"`, `\`, `$` né andare a capo |
+| `GOVPAY_CONSOLE_CSP` | no | policy restrittiva (vedi [Header di sicurezza](#header-di-sicurezza)) | Content Security Policy inviata da nginx. Va estesa se la console chiama le API o carica font e immagini da un'altra origine. `{nonce}` viene sostituito con il nonce della richiesta e va tenuto in `style-src` (`'nonce-{nonce}'`). Non può contenere `"`, `\`, `$` né andare a capo |
 | `GOVPAY_CONSOLE_CSP_REPORT_ONLY` | no | `false` | `false` applica la policy come `Content-Security-Policy`; `true` la invia come `Content-Security-Policy-Report-Only` (il browser segnala le violazioni in console senza bloccare), utile per provare una policy personalizzata |
 | `GOVPAY_CONSOLE_HOME` | no | `/usr/share/nginx/html` | Directory dei file statici; si cambia alla costruzione dell'immagine (`build_image.sh -e`), non a runtime |
 | `GOVPAY_CONSOLE_LOGDIR` | no | `/var/log/govpay-console` | Directory dei log di nginx (`access.log`, `error.log`); si cambia alla costruzione dell'immagine (`build_image.sh -f`) |
@@ -245,12 +245,14 @@ L'header `Server` non riporta la versione di nginx (`server_tokens off`).
 La policy di default è:
 
 ```text
-default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:;
+default-src 'self'; script-src 'self'; style-src 'self' 'nonce-{nonce}'; img-src 'self' data: blob:;
 font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none';
 form-action 'self'
 ```
 
-`style-src` ammette `'unsafe-inline'` perché Angular, Material e CDK iniettano i propri stili a runtime. `img-src` ammette `blob:` per i loghi degli enti. Se `GOVAPI.GOVPAY` punta a un'altra origine invece che al proxy, o se il tema carica un foglio di font esterno (`fonts.primary.url`), quelle origini vanno aggiunte a `connect-src`, `style-src` e `font-src` con `GOVPAY_CONSOLE_CSP`.
+Angular, Material e CDK iniettano i propri `<style>` a runtime. Invece di `'unsafe-inline'`, `style-src` ammette solo gli stili con il nonce della richiesta: nginx sostituisce `{nonce}` con `$request_id`, diverso a ogni richiesta, e scrive lo stesso valore in `index.html` al posto del segnaposto `__CSP_NONCE__` (sull'attributo `ngCspNonce` di `<lnk-root>`, da cui Angular lo applica ai propri stili, e sul `<style>` della schermata di caricamento). Per questo le pagine HTML hanno `Cache-Control: no-store`: una copia in cache porterebbe un nonce che non corrisponde più all'header. Il nonce non vale per gli attributi `style="..."`: i template della console non ne usano e non vanno introdotti (si usano classi o `[style.x]`). `img-src` ammette `blob:` per i loghi degli enti. Se `GOVAPI.GOVPAY` punta a un'altra origine invece che al proxy, o se il tema carica un foglio di font esterno (`fonts.primary.url`), quelle origini vanno aggiunte a `connect-src`, `style-src` e `font-src` con `GOVPAY_CONSOLE_CSP`.
+
+Una policy personalizzata con `GOVPAY_CONSOLE_CSP` deve mantenere `'nonce-{nonce}'` in `style-src`, oppure tornare a `'unsafe-inline'` (i browser ignorano `'unsafe-inline'` se nella stessa direttiva c'è un nonce).
 
 Per controllare gli header:
 
@@ -262,9 +264,15 @@ curl -sI http://localhost:8080/
 
 Se la console non è servita dall'immagine Docker ma dai file statici della build (`dist/govpay-console/browser`) su un web server, gli header vanno configurati sul web server con gli stessi valori dell'immagine. Negli esempi la console è alla radice e le API passano dal proxy `/govpay-console-api/`, come presuppone `connect-src 'self'`: se `GOVAPI.GOVPAY` punta a un'altra origine, va aggiunta a `connect-src`.
 
-nginx (la policy è su una riga sola):
+nginx (la policy è su una riga sola; `sub_filter` richiede il modulo `ngx_http_sub_module`, presente nei pacchetti delle distribuzioni):
 
 ```nginx
+# index.html contiene il nonce della richiesta: non va messo in cache
+map $sent_http_content_type $govpay_console_cache_control {
+    ~^text/html "no-store";
+    default     "";
+}
+
 server {
     listen 443 ssl;
     server_name console.ente.it;
@@ -272,10 +280,15 @@ server {
     index index.html;
 
     server_tokens off;
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" always;
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'nonce-$request_id'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'" always;
+    add_header Cache-Control $govpay_console_cache_control always;
     add_header X-Frame-Options "DENY" always;
     add_header X-Content-Type-Options "nosniff" always;
     add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Nonce della CSP: lo stesso valore dell'header in index.html
+    sub_filter_once off;
+    sub_filter __CSP_NONCE__ $request_id;
 
     # Rotte dell'app su index.html
     location / {
@@ -292,9 +305,9 @@ server {
 }
 ```
 
-`always` aggiunge gli header anche alle risposte di errore e a quelle del proxy. nginx eredita gli `add_header` del `server` solo nelle `location` che non ne definiscono di propri: una `location` che aggiunge un header (per esempio `Cache-Control` sugli asset) deve ripetere anche quelli di sicurezza.
+`always` aggiunge gli header anche alle risposte di errore e a quelle del proxy. nginx eredita gli `add_header` del `server` solo nelle `location` che non ne definiscono di propri: una `location` che aggiunge un header (per esempio `Cache-Control` sugli asset) deve ripetere anche quelli di sicurezza. `sub_filter` agisce solo sulle risposte `text/html` non compresse: `index.html` non va servito precompresso (`gzip_static`).
 
-Apache httpd, con `mod_headers`, `mod_rewrite`, `mod_proxy` e `mod_proxy_http`:
+Apache httpd, con `mod_headers`, `mod_rewrite`, `mod_proxy` e `mod_proxy_http`. Apache non ha un equivalente semplice di `$request_id` e `sub_filter` per il nonce, quindi l'esempio usa `'unsafe-inline'` in `style-src`: la console funziona, ma gli scanner (per esempio OWASP ZAP, alert 10055) segnalano la direttiva. Il segnaposto `__CSP_NONCE__` resta in `index.html` senza effetti.
 
 ```apache
 # Configurazione globale: ServerTokens non e' ammesso dentro un VirtualHost
