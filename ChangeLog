@@ -1,3 +1,8 @@
+2026-12-17  Giuliano Pintori <giuliano.pintori@link.it>
+
+  * [Build] Rilasciata la versione 4.4.0 (tag 4.4.0, immagine
+    linkitaly/govpay-console:4.4.0). Versione di sviluppo portata a 4.4.1.
+
 2026-12-16  Giuliano Pintori <giuliano.pintori@link.it>
 
   * [Docker] fix: Content Security Policy senza 'unsafe-inline' in style-src
