@@ -159,51 +159,6 @@
       "Errore": "Receipt recovery failed."
     }
   },
-  "Pagamenti": {
-    "Subtitle": "Payment requests and flows.",
-    "Filters": {
-      "SearchPlaceholder": "Search by payer ID…",
-      "Stato": "Status"
-    },
-    "Empty": {
-      "Title": "No payments",
-      "Description": "There are no payments matching the current filters."
-    },
-    "Columns": {
-      "Id": "ID",
-      "Versante": "Payer",
-      "NumPendenze": "# items",
-      "DataRichiesta": "Request date",
-      "Importo": "Amount",
-      "ImportoPagato": "Paid amount",
-      "Stato": "Status"
-    },
-    "Stati": {
-      "InCorso": "In progress",
-      "Eseguito": "Executed",
-      "EseguitoParziale": "Partial",
-      "NonEseguito": "Not executed",
-      "Annullato": "Cancelled",
-      "Fallito": "Failed",
-      "Decorrenza": "Timeout",
-      "DecorrenzaParziale": "Partial timeout"
-    },
-    "Detail": {
-      "Subtitle": "Payment details.",
-      "Generali": "General",
-      "SoggettoVersante": "Payer",
-      "Id": "Identifier",
-      "DataRichiesta": "Request date",
-      "Importo": "Amount",
-      "ImportoPagato": "Paid amount",
-      "NumeroPendenze": "Items count",
-      "Nodo": "Node",
-      "Anagrafica": "Full name",
-      "Identificativo": "Identifier",
-      "Email": "Email",
-      "Versante": "Payer"
-    }
-  },
   "Pendenze": {
     "Subtitle": "List of items uploaded to the portal.",
     "Filters": {
@@ -351,53 +306,6 @@
       "Annullato": "Cancelled"
     }
   },
-  "Riscossioni": {
-    "Subtitle": "Collections acquired from the payment node.",
-    "Filters": {
-      "SearchPlaceholder": "Search by IUR…",
-      "Stato": "Status"
-    },
-    "Empty": {
-      "Title": "No collections",
-      "Description": "No collections match the current filters."
-    },
-    "Columns": {
-      "Iur": "IUR",
-      "Iuv": "IUV",
-      "Dominio": "Creditor",
-      "Pagatore": "Payer",
-      "DataRiscossione": "Collection date",
-      "Importo": "Amount",
-      "Stato": "Status"
-    },
-    "Stati": {
-      "Riscossa": "Collected",
-      "Incassata": "Reconciled"
-    },
-    "Detail": {
-      "Subtitle": "Collection detail.",
-      "Generali": "General",
-      "VocePendenza": "Pending item line",
-      "Riferimenti": "References",
-      "Iur": "IUR",
-      "Iuv": "IUV",
-      "IdDominio": "Domain ID",
-      "Indice": "Line index",
-      "Tipo": "Collection type",
-      "Data": "Collection date",
-      "Importo": "Amount",
-      "Commissioni": "Fees",
-      "IdVocePendenza": "Line ID",
-      "Descrizione": "Description",
-      "ImportoVoce": "Line amount",
-      "CodiceContabilita": "Accounting code",
-      "TipoContabilita": "Accounting type",
-      "IbanAccredito": "Credit IBAN",
-      "PendenzaUrl": "Pending item",
-      "RppUrl": "Payment request",
-      "IncassoRef": "Credit"
-    }
-  },
   "Rendicontazioni": {
     "Subtitle": "Reconciliation flows received from PSPs.",
     "Filters": {
@@ -454,54 +362,6 @@
       "DataFine": "Last payment",
       "IdDominio": "Domain ID",
       "IdPsp": "PSP ID"
-    }
-  },
-  "Incassi": {
-    "Subtitle": "Treasury credits reconciled to GovPay.",
-    "Filters": {
-      "SearchPlaceholder": "Search by credit ID…",
-      "Stato": "Status"
-    },
-    "Empty": {
-      "Title": "No credits",
-      "Description": "No credits match the current filters."
-    },
-    "Columns": {
-      "IdIncasso": "Credit ID",
-      "Trn": "TRN / SCT",
-      "Dominio": "Creditor",
-      "Causale": "Reason",
-      "DataIncasso": "Credit date",
-      "Importo": "Amount",
-      "Stato": "Status"
-    },
-    "Stati": {
-      "Acquisito": "Acquired",
-      "InElaborazione": "Processing",
-      "Errore": "Error"
-    },
-    "Detail": {
-      "Subtitle": "Credit detail.",
-      "Generali": "General",
-      "EnteCreditore": "Creditor",
-      "RiscossioniRiconciliate": "Reconciled collections",
-      "IdIncasso": "Credit ID",
-      "Causale": "Reason",
-      "Importo": "Amount",
-      "Data": "Credit date",
-      "DataValuta": "Value date",
-      "DataContabile": "Accounting date",
-      "IbanAccredito": "Credit IBAN",
-      "Sct": "SCT",
-      "Iuv": "Reference IUV",
-      "IdFlusso": "Reference flow",
-      "DescrizioneStato": "Status description",
-      "IdDominio": "Domain ID",
-      "RagioneSociale": "Name",
-      "Iur": "IUR",
-      "DataRisc": "Collection date",
-      "ImportoRisc": "Amount",
-      "Dominio": "Domain"
     }
   },
   "GiornaleEventi": {
@@ -1540,11 +1400,8 @@
     "Cards": {
       "PendenzeAttive": "Active items",
       "PendenzeAttiveHint": "Items in NON_ESEGUITA state",
-      "RiscossioniMese": "Collections this month",
-      "RiscossioniMeseHint": "From the first day of the current month",
       "TracciatiInLavorazione": "Batches in progress",
       "TracciatiInLavorazioneHint": "Pending batches being processed",
-      "WaitingApi": "Available once connected to the API",
       "EmptyHint": "—"
     },
     "Tweaks": {
@@ -1589,9 +1446,7 @@
     "Pendenze": "Items",
     "Ricevute": "Receipts",
     "Riconciliazioni": "Reconciliation",
-    "Riscossioni": "Collections",
     "Rendicontazioni": "Reporting",
-    "Incassi": "Cash-ins",
     "Monitoraggio": "Monitoring",
     "Manutenzione": "Maintenance",
     "GiornaleEventi": "Event log",
