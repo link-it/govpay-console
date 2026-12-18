@@ -22,7 +22,7 @@ import type { AuthAcl } from '../models/auth.model';
  *
  * Esempio:
  *   ```ts
- *   { path: 'pagamenti', canActivate: [aclGuard('hasPagamenti')], ... }
+ *   { path: 'rendicontazioni', canActivate: [aclGuard('hasRendiIncassi')], ... }
  *   ```
  */
 export function aclGuard(...required: (keyof AuthAcl)[]): CanActivateFn {
