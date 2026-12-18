@@ -1,3 +1,24 @@
+2026-12-18  Alfonso Tatarelli <alfonso.tatarelli@link.it>
+
+  * [Frontend] fix(a11y): lista Rendicontazioni senza le colonne "Rev." e
+    "N° pag." (WCAG 1.4.12, segnalazione gov-a11y). A 1280px, con la
+    spaziatura del testo aumentata, la tabella superava il riquadro e le
+    ultime colonne venivano tagliate. Revisione e numero di pagamenti restano
+    nel dettaglio del flusso; il numero di pagamenti anche nella vista a righe.
+
+  * [Frontend] refactor: rimosse le sezioni Pagamenti, Riscossioni e Incassi
+    (issue #64). La console-api non espone /pagamenti, /riscossioni e
+    /incassi: le pagine, aperte dall'indirizzo, mostravano solo errori 404.
+    - Eliminate le feature, le rotte, le voci di menu, i flag MENU_PAGAMENTI,
+      MENU_RISCOSSIONI e MENU_INCASSI e i file *-config.json delle tre sezioni;
+      gli indirizzi /pagamenti, /riscossioni e /incassi portano alla dashboard.
+    - Tolte le tre sezioni dalle preferenze di vista delle liste e i tipi
+      corrispondenti di ApiService.
+    - Dashboard: tolta la card "Riscossioni del mese", griglia a due colonne.
+    - Ripulite le chiavi i18n e il README. Le ACL dell'utente restano invariate.
+    - gov-a11y (ci/a11y/targets.json): tolte le tre viste e i flow
+      pagamento-dettaglio, riscossione-dettaglio e incasso-dettaglio.
+
 2026-12-16  Giuliano Pintori <giuliano.pintori@link.it>
 
   * [Docker] fix: Content Security Policy senza 'unsafe-inline' in style-src

@@ -22,7 +22,7 @@ Stack: **Angular 21** standalone, **Signals**, **TailwindCSS 4**, **Angular Mate
 | `govpay-console` | `projects/govpay-console` | L'applicazione |
 | `lnk-shared-ui` | `projects/lnk-shared-ui` | Libreria condivisa `@linkit/shared-ui` (vedi [Libreria condivisa](#libreria-condivisa-linkitshared-ui)) |
 
-Aree funzionali della console, attivabili singolarmente dalla configurazione (`Features`): pendenze, ricevute, pagamenti, riscossioni, rendicontazioni, incassi, giornale degli eventi, tracciati, domini, tipi pendenza, entrate, applicazioni, intermediari, operatori, ruoli, operazioni di manutenzione e impostazioni.
+Aree funzionali della console, attivabili singolarmente dalla configurazione (`Features`): pendenze, ricevute, rendicontazioni, giornale degli eventi, tracciati, domini, tipi pendenza, entrate, applicazioni, intermediari, operatori, ruoli, operazioni di manutenzione e impostazioni.
 
 ## Integrazione con GovPay
 
@@ -118,7 +118,7 @@ Il file di configurazione applicativa caricato è quello indicato da `configFile
 | `Layout.listMaxWidth` | `none` | Larghezza massima delle pagine lista |
 | `Layout.detailMaxWidth` | `64rem` | Larghezza massima delle pagine dettaglio |
 | `Features.GESTIONE_*` | `true` | Abilitano i gruppi del menu: `PAGAMENTI`, `RISCOSSIONI`, `MONITORAGGIO`, `ANAGRAFICHE`, `SICUREZZA`, `MANUTENZIONE`, `IMPOSTAZIONI` |
-| `Features.MENU_*` | `true`, tranne `PAGAMENTI`, `RISCOSSIONI`, `INCASSI` a `false` | Abilitano le singole voci: `PENDENZE`, `RICEVUTE`, `PAGAMENTI`, `RISCOSSIONI`, `RENDICONTAZIONI`, `INCASSI`, `GIORNALE_EVENTI`, `TRACCIATI`, `DOMINI`, `TIPI_PENDENZA`, `ENTRATE`, `APPLICAZIONI`, `INTERMEDIARI`, `OPERATORI`, `RUOLI`, `OPERAZIONI`, `IMPOSTAZIONI` |
+| `Features.MENU_*` | `true` | Abilitano le singole voci: `PENDENZE`, `RICEVUTE`, `RENDICONTAZIONI`, `GIORNALE_EVENTI`, `TRACCIATI`, `DOMINI`, `TIPI_PENDENZA`, `ENTRATE`, `APPLICAZIONI`, `INTERMEDIARI`, `OPERATORI`, `RUOLI`, `OPERAZIONI`, `IMPOSTAZIONI` |
 | `Preferences.TIMEOUT` | `30000` | Timeout in millisecondi delle chiamate alle API: allo scadere la chiamata fallisce come un backend non raggiungibile. Non si applica ai download di file. Assente o non positivo: nessun timeout |
 | `Preferences.PAGE_SIZE` | `25` | Numero di elementi per pagina delle liste, da 1 a 200 (il massimo del parametro `limit` delle API); se assente o non valido vale 25 |
 | `Maintenance.enabled` | `false` | Se `true` ogni pagina della console reindirizza alla pagina di manutenzione |
@@ -426,7 +426,7 @@ La pagina **About** (`/about`) mostra `getFullVersion()`. Il rilascio parte dal 
 projects/
 ├── govpay-console/src/app/
 │   ├── core/        auth, interceptors, layout, services, models, ui (profile-menu), version
-│   ├── features/    dashboard, pendenze, ricevute, pagamenti, …
+│   ├── features/    dashboard, pendenze, ricevute, rendicontazioni, …
 │   └── (i componenti/servizi condivisi vivono nella libreria @linkit/shared-ui)
 └── lnk-shared-ui/   libreria condivisa (components, directives, utils, core/{config,system,i18n,ui,layout})
 ```

@@ -68,10 +68,7 @@ export function createFeatureView(feature: string): FeatureView {
 export const LIST_VIEW_FEATURES: { key: string; labelKey: string }[] = [
   { key: 'pendenze', labelKey: 'Nav.Pendenze' },
   { key: 'ricevute', labelKey: 'Nav.Ricevute' },
-  { key: 'pagamenti', labelKey: 'Nav.Pagamenti' },
-  { key: 'riscossioni', labelKey: 'Nav.Riscossioni' },
   { key: 'rendicontazioni', labelKey: 'Nav.Rendicontazioni' },
-  { key: 'incassi', labelKey: 'Nav.Incassi' },
   { key: 'giornale-eventi', labelKey: 'Nav.GiornaleEventi' },
   { key: 'tracciati', labelKey: 'Nav.Tracciati' },
   { key: 'domini', labelKey: 'Nav.Domini' },

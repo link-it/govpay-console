@@ -47,16 +47,13 @@ export class ApiService {
   static readonly URL_BY_TIPO: Record<TipoOggetto, string> = {
     pendenze: 'pendenze',
     ricevute: 'rpp',
-    pagamenti: 'pagamenti',
     registroIntermediari: 'intermediari',
     applicazioni: 'applicazioni',
     domini: 'domini',
     tipiPendenze: 'tipiPendenza',
     operatori: 'operatori',
     giornaleEventi: 'eventi',
-    riscossioni: 'riscossioni',
     rendicontazioni: 'flussiRendicontazione',
-    incassi: 'incassi',
     ruoli: 'ruoli',
     tracciati: 'pendenze/tracciati',
   };

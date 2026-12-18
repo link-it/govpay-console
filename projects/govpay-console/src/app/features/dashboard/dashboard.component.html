@@ -4,7 +4,7 @@
     <p class="text-[var(--muted-foreground)]">{{ 'Dashboard.Welcome' | translate }}</p>
   </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
     @for (card of cards(); track card.titleKey) {
       <button
         type="button"
@@ -15,9 +15,7 @@
           <span class="text-sm font-medium text-[var(--muted-foreground)]">{{ card.titleKey | translate }}</span>
           <ng-icon [name]="card.icon" size="1.25rem" class="opacity-50" />
         </div>
-        @if (card.unavailable) {
-          <p class="text-2xl font-semibold mt-1 text-[var(--muted-foreground)]">—</p>
-        } @else if (card.loading) {
+        @if (card.loading) {
           <p class="text-2xl font-semibold mt-1 text-[var(--muted-foreground)]">…</p>
         } @else if (card.error) {
           <p class="text-2xl font-semibold mt-1 text-[var(--danger,#ef4444)]">—</p>

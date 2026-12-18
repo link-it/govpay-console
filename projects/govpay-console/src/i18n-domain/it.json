@@ -159,51 +159,6 @@
       "Errore": "Recupero della ricevuta non riuscito."
     }
   },
-  "Pagamenti": {
-    "Subtitle": "Richieste di pagamento e relativi flussi.",
-    "Filters": {
-      "SearchPlaceholder": "Cerca per identificativo versante…",
-      "Stato": "Stato"
-    },
-    "Empty": {
-      "Title": "Nessun pagamento",
-      "Description": "Non ci sono pagamenti che corrispondono ai filtri correnti."
-    },
-    "Columns": {
-      "Id": "ID",
-      "Versante": "Versante",
-      "NumPendenze": "N° pendenze",
-      "DataRichiesta": "Data richiesta",
-      "Importo": "Importo",
-      "ImportoPagato": "Importo pagato",
-      "Stato": "Stato"
-    },
-    "Stati": {
-      "InCorso": "In corso",
-      "Eseguito": "Eseguito",
-      "EseguitoParziale": "Eseguito parziale",
-      "NonEseguito": "Non eseguito",
-      "Annullato": "Annullato",
-      "Fallito": "Fallito",
-      "Decorrenza": "Decorrenza termini",
-      "DecorrenzaParziale": "Decorrenza parziale"
-    },
-    "Detail": {
-      "Subtitle": "Dettaglio del pagamento.",
-      "Generali": "Informazioni generali",
-      "SoggettoVersante": "Soggetto versante",
-      "Id": "Identificativo",
-      "DataRichiesta": "Data richiesta",
-      "Importo": "Importo",
-      "ImportoPagato": "Importo pagato",
-      "NumeroPendenze": "Numero pendenze",
-      "Nodo": "Nodo",
-      "Anagrafica": "Anagrafica",
-      "Identificativo": "Identificativo",
-      "Email": "Email",
-      "Versante": "Versante"
-    }
-  },
   "Pendenze": {
     "Subtitle": "Elenco delle pendenze caricate sul portale.",
     "Filters": {
@@ -351,53 +306,6 @@
       "Annullato": "Annullato"
     }
   },
-  "Riscossioni": {
-    "Subtitle": "Riscossioni acquisite dal nodo dei pagamenti.",
-    "Filters": {
-      "SearchPlaceholder": "Cerca per IUR…",
-      "Stato": "Stato"
-    },
-    "Empty": {
-      "Title": "Nessuna riscossione",
-      "Description": "Non ci sono riscossioni che corrispondono ai filtri correnti."
-    },
-    "Columns": {
-      "Iur": "IUR",
-      "Iuv": "IUV",
-      "Dominio": "Ente creditore",
-      "Pagatore": "Pagatore",
-      "DataRiscossione": "Data riscossione",
-      "Importo": "Importo",
-      "Stato": "Stato"
-    },
-    "Stati": {
-      "Riscossa": "Riscossa",
-      "Incassata": "Incassata"
-    },
-    "Detail": {
-      "Subtitle": "Dettaglio della riscossione.",
-      "Generali": "Informazioni generali",
-      "VocePendenza": "Voce di pendenza",
-      "Riferimenti": "Riferimenti",
-      "Iur": "IUR",
-      "Iuv": "IUV",
-      "IdDominio": "ID dominio",
-      "Indice": "Indice voce",
-      "Tipo": "Tipo riscossione",
-      "Data": "Data riscossione",
-      "Importo": "Importo",
-      "Commissioni": "Commissioni",
-      "IdVocePendenza": "ID voce pendenza",
-      "Descrizione": "Descrizione",
-      "ImportoVoce": "Importo voce",
-      "CodiceContabilita": "Codice contabilità",
-      "TipoContabilita": "Tipo contabilità",
-      "IbanAccredito": "IBAN accredito",
-      "PendenzaUrl": "Pendenza",
-      "RppUrl": "Richiesta di pagamento",
-      "IncassoRef": "Incasso"
-    }
-  },
   "Rendicontazioni": {
     "Subtitle": "Flussi di rendicontazione ricevuti dai PSP.",
     "Filters": {
@@ -420,11 +328,9 @@
       "IdFlusso": "Identificativo flusso",
       "Dominio": "Ente creditore",
       "Psp": "PSP",
-      "Revisione": "Rev.",
       "DataAcquisizione": "Data acquisizione",
       "DataFlusso": "Data flusso",
       "DataRegolamento": "Data regolamento",
-      "NumPagamenti": "N° pag.",
       "Importo": "Importo",
       "Stato": "Stato"
     },
@@ -454,54 +360,6 @@
       "DataFine": "Ultimo pagamento",
       "IdDominio": "ID dominio",
       "IdPsp": "ID PSP"
-    }
-  },
-  "Incassi": {
-    "Subtitle": "Incassi riconciliati con la Tesoreria.",
-    "Filters": {
-      "SearchPlaceholder": "Cerca per identificativo incasso…",
-      "Stato": "Stato"
-    },
-    "Empty": {
-      "Title": "Nessun incasso",
-      "Description": "Non ci sono incassi che corrispondono ai filtri correnti."
-    },
-    "Columns": {
-      "IdIncasso": "ID incasso",
-      "Trn": "TRN / SCT",
-      "Dominio": "Ente creditore",
-      "Causale": "Causale",
-      "DataIncasso": "Data incasso",
-      "Importo": "Importo",
-      "Stato": "Stato"
-    },
-    "Stati": {
-      "Acquisito": "Acquisito",
-      "InElaborazione": "In elaborazione",
-      "Errore": "Errore"
-    },
-    "Detail": {
-      "Subtitle": "Dettaglio dell'incasso.",
-      "Generali": "Informazioni generali",
-      "EnteCreditore": "Ente creditore",
-      "RiscossioniRiconciliate": "Riscossioni riconciliate",
-      "IdIncasso": "ID incasso",
-      "Causale": "Causale",
-      "Importo": "Importo",
-      "Data": "Data incasso",
-      "DataValuta": "Data valuta",
-      "DataContabile": "Data contabile",
-      "IbanAccredito": "IBAN accredito",
-      "Sct": "SCT",
-      "Iuv": "IUV di riferimento",
-      "IdFlusso": "Flusso di riferimento",
-      "DescrizioneStato": "Descrizione stato",
-      "IdDominio": "ID dominio",
-      "RagioneSociale": "Ragione sociale",
-      "Iur": "IUR",
-      "DataRisc": "Data riscossione",
-      "ImportoRisc": "Importo",
-      "Dominio": "Dominio"
     }
   },
   "GiornaleEventi": {
@@ -1762,11 +1620,8 @@
     "Cards": {
       "PendenzeAttive": "Pendenze attive",
       "PendenzeAttiveHint": "Pendenze in stato NON_ESEGUITA",
-      "RiscossioniMese": "Riscossioni del mese",
-      "RiscossioniMeseHint": "Dal primo giorno del mese corrente",
       "TracciatiInLavorazione": "Tracciati in lavorazione",
       "TracciatiInLavorazioneHint": "Tracciati pendenze in elaborazione",
-      "WaitingApi": "Disponibile dopo il collegamento alle API",
       "EmptyHint": "—"
     },
     "Tweaks": {
@@ -1811,9 +1666,7 @@
     "Pendenze": "Pendenze",
     "Ricevute": "Ricevute",
     "Riconciliazioni": "Riconciliazioni",
-    "Riscossioni": "Riscossioni",
     "Rendicontazioni": "Rendicontazioni",
-    "Incassi": "Incassi",
     "Monitoraggio": "Monitoraggio",
     "Manutenzione": "Manutenzione",
     "GiornaleEventi": "Giornale eventi",
