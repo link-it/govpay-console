@@ -328,11 +328,9 @@
       "IdFlusso": "Identificativo flusso",
       "Dominio": "Ente creditore",
       "Psp": "PSP",
-      "Revisione": "Rev.",
       "DataAcquisizione": "Data acquisizione",
       "DataFlusso": "Data flusso",
       "DataRegolamento": "Data regolamento",
-      "NumPagamenti": "N° pag.",
       "Importo": "Importo",
       "Stato": "Stato"
     },

@@ -328,11 +328,9 @@
       "IdFlusso": "Flow identifier",
       "Dominio": "Creditor entity",
       "Psp": "PSP",
-      "Revisione": "Rev.",
       "DataAcquisizione": "Acquisition date",
       "DataFlusso": "Flow date",
       "DataRegolamento": "Settlement date",
-      "NumPagamenti": "Payments",
       "Importo": "Amount",
       "Stato": "Status"
     },
