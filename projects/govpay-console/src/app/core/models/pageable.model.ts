@@ -38,15 +38,12 @@ export interface ApiError {
 export type TipoOggetto =
   | 'pendenze'
   | 'ricevute'
-  | 'pagamenti'
   | 'registroIntermediari'
   | 'applicazioni'
   | 'domini'
   | 'tipiPendenze'
   | 'operatori'
   | 'giornaleEventi'
-  | 'riscossioni'
   | 'rendicontazioni'
-  | 'incassi'
   | 'ruoli'
   | 'tracciati';

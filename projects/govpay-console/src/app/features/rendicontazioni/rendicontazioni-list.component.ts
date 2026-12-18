@@ -236,14 +236,15 @@ export class RendicontazioniListComponent implements OnInit {
   readonly columns = computed<ColumnDef<FlussoRendicontazioneSummary>[]>(() => {
     const tableCfg = this.rowConfig()?.table;
     if (tableCfg?.columns?.length) return columnsFromConfig<FlussoRendicontazioneSummary>(tableCfg.columns);
+    // Revisione e numero di pagamenti sono solo nel dettaglio: con nove colonne la tabella non
+    // entrava a 1280px con la spaziatura del testo aumentata (WCAG 1.4.12). Allineato a
+    // rendicontazioni-config.json.
     return [
       { key: 'idFlusso', header: 'Rendicontazioni.Columns.IdFlusso', format: (r) => r.idFlusso, cellClass: 'font-mono text-xs', width: '18rem' },
       { key: 'idDominio', header: 'Rendicontazioni.Columns.Dominio', format: (r) => truncate(r.idDominio), cellClass: 'font-mono text-xs' },
       { key: 'idPsp', header: 'Rendicontazioni.Columns.Psp', format: (r) => truncate(r.idPsp) },
-      { key: 'revisione', header: 'Rendicontazioni.Columns.Revisione', format: (r) => String(r.revisione), align: 'right', cellClass: 'font-mono text-xs', width: '5rem' },
       { key: 'dataAcquisizione', header: 'Rendicontazioni.Columns.DataAcquisizione', format: (r) => formatDateTime(r.dataAcquisizione), sortable: true, width: '11rem' },
       { key: 'dataRegolamento', header: 'Rendicontazioni.Columns.DataRegolamento', format: (r) => (r.dataRegolamento ? formatDate(r.dataRegolamento) : '—'), width: '9rem' },
-      { key: 'numeroPagamenti', header: 'Rendicontazioni.Columns.NumPagamenti', format: (r) => String(r.numeroPagamenti), align: 'right', cellClass: 'font-mono', width: '6rem' },
       { key: 'importoTotale', header: 'Rendicontazioni.Columns.Importo', format: (r) => formatEuro(r.importoTotale), align: 'right', cellClass: 'font-mono', width: '9rem' },
       {
         key: 'stato',

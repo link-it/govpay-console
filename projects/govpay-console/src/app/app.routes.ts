@@ -42,24 +42,9 @@ export const routes: Routes = [
         loadChildren: () => import('@feature/ricevute').then((m) => m.RICEVUTE_ROUTES),
       },
       {
-        path: 'pagamenti',
-        canActivate: [aclGuard('hasPagamenti', 'hasPagamentiePendenze')],
-        loadChildren: () => import('@feature/pagamenti').then((m) => m.PAGAMENTI_ROUTES),
-      },
-      {
-        path: 'riscossioni',
-        canActivate: [aclGuard('hasRendiIncassi')],
-        loadChildren: () => import('@feature/riscossioni').then((m) => m.RISCOSSIONI_ROUTES),
-      },
-      {
         path: 'rendicontazioni',
         canActivate: [aclGuard('hasRendiIncassi')],
         loadChildren: () => import('@feature/rendicontazioni').then((m) => m.RENDICONTAZIONI_ROUTES),
-      },
-      {
-        path: 'incassi',
-        canActivate: [aclGuard('hasRendiIncassi')],
-        loadChildren: () => import('@feature/incassi').then((m) => m.INCASSI_ROUTES),
       },
       {
         path: 'giornale-eventi',

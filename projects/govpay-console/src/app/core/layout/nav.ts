@@ -63,7 +63,6 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { label: 'Nav.Pendenze', icon: 'bootstrapReceipt', route: '/pendenze', acl: ['hasPendenze', 'hasPagamentiePendenze'], feature: 'MENU_PENDENZE' },
       { label: 'Nav.Ricevute', icon: 'bootstrapFileEarmarkText', route: '/ricevute', acl: ['hasPagamenti', 'hasPagamentiePendenze'], feature: 'MENU_RICEVUTE' },
-      { label: 'Nav.Pagamenti', icon: 'bootstrapCreditCard2Front', route: '/pagamenti', acl: ['hasPagamenti', 'hasPagamentiePendenze'], feature: 'MENU_PAGAMENTI' },
     ],
   },
   {
@@ -71,9 +70,7 @@ export const NAV_ITEMS: NavItem[] = [
     icon: 'bootstrapBank',
     feature: 'GESTIONE_RISCOSSIONI',
     children: [
-      { label: 'Nav.Riscossioni', icon: 'bootstrapBank', route: '/riscossioni', acl: ['hasRendiIncassi'], feature: 'MENU_RISCOSSIONI' },
       { label: 'Nav.Rendicontazioni', icon: 'bootstrapList', route: '/rendicontazioni', acl: ['hasRendiIncassi'], feature: 'MENU_RENDICONTAZIONI' },
-      { label: 'Nav.Incassi', icon: 'bootstrapArchive', route: '/incassi', acl: ['hasRendiIncassi'], feature: 'MENU_INCASSI' },
     ],
   },
   {
