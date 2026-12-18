@@ -56,17 +56,6 @@
         }
       },
       {
-        "key": "revisione",
-        "header": "Rendicontazioni.Columns.Revisione",
-        "align": "right",
-        "cellClass": "font-mono text-xs",
-        "width": "5rem",
-        "cell": {
-          "type": "number",
-          "field": "revisione"
-        }
-      },
-      {
         "key": "dataAcquisizione",
         "header": "Rendicontazioni.Columns.DataAcquisizione",
         "sortable": true,
@@ -84,17 +73,6 @@
           "type": "date",
           "field": "dataRegolamento",
           "default": "—"
-        }
-      },
-      {
-        "key": "numeroPagamenti",
-        "header": "Rendicontazioni.Columns.NumPagamenti",
-        "align": "right",
-        "cellClass": "font-mono",
-        "width": "6rem",
-        "cell": {
-          "type": "number",
-          "field": "numeroPagamenti"
         }
       },
       {

@@ -34,8 +34,6 @@ interface KpiCard {
   value: number | null;
   loading: boolean;
   error: boolean;
-  /** KPI non ancora esposto dalla console-api (Fase 1): card informativa, no fetch. */
-  unavailable?: boolean;
   link: string[];
   queryParams?: Record<string, string>;
   hintKey: string;
@@ -106,18 +104,6 @@ export class DashboardComponent implements OnInit {
         icon: 'bootstrapFolder',
         tone: 'info',
       },
-      {
-        // Riscossioni: la console-api non espone ancora /riscossioni (Fase 1).
-        titleKey: 'Dashboard.Cards.RiscossioniMese',
-        value: null,
-        loading: false,
-        error: false,
-        unavailable: true,
-        link: ['/riscossioni'],
-        hintKey: 'Dashboard.Cards.WaitingApi',
-        icon: 'bootstrapBank',
-        tone: 'success',
-      },
     ];
   });
 
@@ -132,8 +118,7 @@ export class DashboardComponent implements OnInit {
 
   /**
    * KPI via console-api V2: conteggio con `limit=1&total=true` →
-   * `pagination.totalResults`. Solo i KPI esposti in Fase 1 vengono richiesti
-   * (le riscossioni non hanno ancora endpoint, vedi `cards`).
+   * `pagination.totalResults`.
    */
   private loadKpi(): void {
     // Pendenze attive: stato V2 NON_PAGATA.
