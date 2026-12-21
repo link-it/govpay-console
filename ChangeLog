@@ -1,3 +1,8 @@
+2026-12-21  Giuliano Pintori <giuliano.pintori@link.it>
+
+  * [Build] Rilasciata la versione 4.4.1 (tag 4.4.1, immagine
+    linkitaly/govpay-console:4.4.1). Versione di sviluppo portata a 4.4.2.
+
 2026-12-18  Alfonso Tatarelli <alfonso.tatarelli@link.it>
 
   * [Frontend] fix(a11y): lista Rendicontazioni senza le colonne "Rev." e
